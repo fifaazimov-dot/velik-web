@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./App.css";
 
-// Admin ma'lumotlari (Yangilangan)
+// Admin kirish ma'lumotlari (O'zgarmagan)
 const ADMIN_LOGIN = "salom";
 const ADMIN_PASSWORD = "321";
 
@@ -11,37 +11,62 @@ const TELEGRAM_CHAT_ID = "7881483007";
 
 const translations = {
   uz: {
+    topNoticeDefault: "🚚 Toshkent bo'ylab 24 soat ichida bepul yetkazib berish • 💳 0% muddatli to'lov (12 oygacha)",
     navHome: "Bosh sahifa",
     navCatalog: "Katalog & Videolar",
     navAbout: "Biz haqimizda",
     navContact: "Aloqa",
     navAdmin: "Admin Panel",
     favorites: "Izbrannoe",
+    compare: "Taqqoslash",
+    cart: "Savat",
     emptyFav: "Sevimlilar ro'yxati bo'sh. Yoqqan velosipedga ❤️ bosing!",
+    emptyCompare: "Taqqoslash uchun velosiped kartasidagi ⚖️ tugmasini bosing (maksimal 3 ta).",
+    emptyCart: "Hozircha savat bo'sh.",
     moveToCart: "Savatga o'tkazish",
     clearFav: "Sevimlilarni tozalash",
-    cart: "Savat",
-    savedCart: "Savat",
-    emptyCart: "Hozircha savat bo'sh.",
+    clearCompare: "Taqqoslashni tozalash",
+    clearCart: "Savatni tozalash",
     total: "Jami summa:",
     yourName: "Ismingiz",
     yourPhone: "Telefon (+998...)",
     orderTelegram: "✈️ Telegramga buyurtma berish",
     sending: "Yuborilmoqda...",
-    clearCart: "Savatni tozalash",
-    heroTag: "✦ 2026 Premium Kolleksiya",
-    heroTitle: "Har bir yo'l uchun mukammal va zamonaviy velosiped",
+    heroTag: "✦ 2026 FLAGSHIP SHOWROOM",
+    heroTitle: "Mukammal muhandislik va zamonaviy dizayn uyg'unligi",
     heroSub:
-      "Jahon brendlarining original tog', shahar, elektro va shosse velosipedlari 2 yillik rasmiy kafolat va bepul yetkazib berish bilan.",
-    heroCatalogBtn: "Katalog va Videolarni ko'rish →",
-    heroContactBtn: "Maslahat olish",
-    popularTitle: "Ommabop modellar",
-    popularSub: "Eng ko'p xarid qilinayotgan premium velosipedlar (galereya va video bilan)",
-    whyTitle: "Nega aynan BICYCLES?",
-    whySub: "Mijozlarimiz uchun yaratilgan yuqori darajadagi qulayliklar",
+      "Jahonning eng nufuzli brendlaridan original tog', shosse, elektro va shahar velosipedlari. 2 yillik rasmiy kafolat, bepul servis va eshigingizgacha yetkazib berish.",
+    heroCatalogBtn: "Kolleksiyani ko'rish →",
+    heroCalcBtn: "O'lchamni hisoblash",
+    heroFloatRating: "5.0 Mijozlar bahosi",
+    heroFloatWarranty: "24 oy Rasmiy kafolat",
+    catSectionTitle: "Yo'nalish bo'yicha tanlang",
+    catSectionSub: "O'zingizga mos haydash uslubini tanlang va katalogni ko'ring",
+    calcTitle: "📐 Aqlli Rama va O'lcham Kalkulyatori",
+    calcSub: "Bo'yingiz va haydash uslubingizni kiriting — biz sizga ideal rama o'lchamini aniqlab beramiz",
+    calcHeightLabel: "Bo'yingiz (sm):",
+    calcStyleLabel: "Haydash uslubi:",
+    calcResultFrame: "Tavsiya etilgan rama:",
+    calcResultWheel: "G'ildirak o'lchami:",
+    calcShowBikesBtn: "Mos velosipedlarni ko'rish →",
+    popularTitle: "Flagman va Ommabop Modellar",
+    popularSub: "Eng yuqori reytingli velosipedlar — ko'p rasmli galereya va video sharh bilan",
+    viewAllCatalogBtn: "Barcha 15+ modellarni ko'rish →",
+    whyTitle: "Nega aynan BICYCLES Flagship?",
+    whySub: "Har bir xaridor uchun premium darajadagi xizmat va kafolatlar",
+    reviewsTitle: "Mijozlarimizning Haqiqiy Fikrlari",
+    reviewsSub: "Toshkent va O'zbekiston bo'ylab 5,000 dan ortiq mamnun velosipedchilar",
+    faqTitle: "Ko'p Beriladigan Savollar (FAQ)",
+    faqSub: "Xarid, kafolat va yetkazib berish bo'yicha eng muhim ma'lumotlar",
     catalogTitle: "To'liq Velosipedlar Katalogi",
-    catalogSub: "Rasmlarni almashtiring, video sharhini ko'ring va izbrannoe yoki savatga qo'shing",
-    searchPlaceholder: "🔍 Velosiped nomini qidiring...",
+    catalogSub: "Qidiring, narx bo'yicha saralang, taqqoslang va batafsil ko'ring",
+    searchPlaceholder: "🔍 Model yoki brend nomini yozing...",
+    sortDefault: "Saralash: Tavsiya etilgan",
+    sortPriceAsc: "Narx: Arzondan qimmatga",
+    sortPriceDesc: "Narx: Qimmatdan arzonga",
+    sortRating: "Reyting: Eng yuqori",
+    filterNewOnly: "✨ Faqat Yangilar",
+    filterDiscountOnly: "🏷️ Chegirmadagilar",
     catAll: "Barchasi",
     catMtb: "Tog' velosipedi (MTB)",
     catCity: "Shahar velosipedi",
@@ -49,25 +74,28 @@ const translations = {
     catEbike: "Elektro velosiped",
     catBmx: "BMX / Tryuk",
     catKids: "Bolalar velosipedi",
-    galleryShowcaseTitle: "📸 Zamonaviy Showroom va Eksklyuziv Rasmlar",
-    galleryShowcaseSub: "Do'konimizdagi eng sara modellar va detallar fotogalereyasi",
+    galleryShowcaseTitle: "📸 Zamonaviy Showroom Fotogalereyasi",
+    galleryShowcaseSub: "Do'konimizdagi eksklyuziv modellar va karbon detallar",
     videosTitle: "🎬 Video Sharhlar va Test-Drayvlar",
     videosSub: "Velosiped tanlash, haydash texnikasi va ustaxona bo'yicha 10 ta foydali video",
     badgeNew: "Yangi",
     badgeHit: "TOP",
     videoReview: "▶ Video",
-    viewPhotos: "🔍 Galereya",
+    quickView: "Batafsil",
     addToCart: "Savatga",
     inCart: "✓ Savatda (+1)",
     currency: "so'm",
-    aboutTitle: "🚲 BICYCLES Do'koni Haqida",
+    installmentTitle: "💳 0% Muddatli To'lov Kalkulyatori",
+    monthsLabel: "oy",
+    perMonth: "/ oyiga",
+    aboutTitle: "🚲 BICYCLES Flagship Markazi Haqida",
     aboutDesc:
-      "BICYCLES — O'zbekistondagi yetakchi zamonaviy velosipedlar markazi. Biz 2020-yildan beri Trek, Specialized, Cannondale, Giant, Scott va Pinarello kabi jahon brendlarining original modellarini yetkazib beramiz.",
+      "BICYCLES — O'zbekistondagi birinchi premium velosipedlar showroomi. Biz 2020-yildan beri Trek, Specialized, Cannondale, Giant, Scott, Bianchi va Pinarello brendlarining rasmiy hamkori sifatida original velosipedlar va professional servis xizmatini taqdim etamiz.",
     statClients: "Mamnun mijozlar",
     statWarranty: "Rasmiy kafolat",
     statDelivery: "Tezkor yetkazib berish",
     statOriginal: "Original ehtiyot qismlar",
-    contactTitle: "📍 Biz bilan bog'laning",
+    contactTitle: "📍 Flagship Showroom va Aloqa",
     contactSub: "Savollaringiz bormi? Xabar qoldiring — xabar darhol Telegram botimizga tushadi.",
     addressLabel: "Manzil:",
     addressVal: "Toshkent sh., Shayxontohur tumani, Navoiy ko'chasi 24",
@@ -78,34 +106,40 @@ const translations = {
     msgLabel: "Xabar matni",
     msgPlaceholder: "Qaysi velosiped bo'yicha ma'lumot kerak?",
     sendMsgBtn: "Xabarni Telegramga yuborish",
-    adminLoginTitle: "Boshqaruv Paneliga Kirish",
-    adminLoginSub: "Katalog, narxlar va mahsulotlarni boshqarish uchun ma'lumotlarni kiriting",
-    loginLabel: "Login",
+    // Enterprise Admin translations
+    adminLoginTitle: "Enterprise Boshqaruv Markazi",
+    adminLoginSub: "Katalog, narxlar, buyurtmalar CRM va do'kon sozlamalarini boshqarish",
+    loginLabel: "Admin Login",
     loginPlaceholder: "Loginni kiriting",
-    passLabel: "Parol",
+    passLabel: "Maxfiy Parol",
     passPlaceholder: "Parolni kiriting",
-    loginBtn: "Tizimga kirish →",
+    loginBtn: "Boshqaruv paneliga kirish →",
     loginError: "Login yoki parol noto'g'ri! Qaytadan tekshiring.",
-    adminPanelTitle: "BICYCLES Boshqaruv Markazi",
-    adminSubtitle: "Mahsulotlarni qo'shish, tahrirlash va katalog holatini nazorat qilish",
+    adminPanelTitle: "BICYCLES Enterprise Admin",
+    adminSubtitle: "To'liq boshqaruv, analitika, CRM buyurtmalar va katalog nazorati",
     logoutBtn: "Chiqish",
+    adminTabAnalytics: "📊 Analitika",
+    adminTabProducts: "🚲 Mahsulotlar",
+    adminTabOrders: "📦 Buyurtmalar CRM",
+    adminTabSettings: "⚙️ Sozlamalar",
     statTotalBikes: "Jami modellar",
-    statNewBikes: "Yangi kolleksiya",
-    statHitBikes: "TOP modellar",
     statTotalValue: "Katalog qiymati",
+    statAvgPrice: "O'rtacha narx",
+    statOrdersCount: "Jami buyurtmalar",
+    catDistributionTitle: "Kategoriyalar bo'yicha taqsimot",
+    recentOrdersTitle: "So'nggi kelgan buyurtmalar",
     formAddTitle: "➕ Yangi velosiped qo'shish",
     formEditTitle: "✏️ Velosipedni tahrirlash",
     bikeNameLabel: "Velosiped nomi",
     bikeNamePlaceholder: "Masalan: Scott Aspect 950",
     categoryLabel: "Kategoriya",
     priceLabel: "Joriy narxi (so'mda)",
-    pricePlaceholder: "Masalan: 7500000",
-    oldPriceLabel: "Eski narxi (chegirma uchun, ixtiyoriy)",
-    oldPricePlaceholder: "Masalan: 8200000",
+    oldPriceLabel: "Eski narxi (ixtiyoriy)",
+    ratingLabel: "Reyting (4.5 - 5.0)",
+    weightLabel: "Og'irligi (masalan: 11.4 kg)",
     specsLabel: "Texnik xususiyatlari",
-    specsPlaceholder: "Masalan: 29 dyuym, Shimano Deore 1x10",
-    imgLabel: "Rasm URL (ixtiyoriy)",
-    videoLabel: "YouTube Embed Video URL (ixtiyoriy)",
+    imgLabel: "Asosiy rasm URL",
+    videoLabel: "YouTube Embed Video URL",
     markNewLabel: "«Yangi» nishoni",
     markHitLabel: "«TOP» nishoni",
     saveBikeBtn: "✓ Katalogga saqlash",
@@ -114,52 +148,86 @@ const translations = {
     allBikesList: "Katalogdagi barcha mahsulotlar",
     adminSearchPlaceholder: "🔍 Admin ro'yxatidan qidirish...",
     resetDefaultsBtn: "Standart ro'yxatni tiklash",
-    footerRights: "© 2026 BICYCLES Store — Barcha huquqlar himoyalangan.",
+    noOrdersYet: "Hozircha buyurtmalar yo'q. Savat orqali test buyurtma berib ko'ring!",
+    settingsTitle: "⚙️ Do'kon Umumiy Sozlamalari",
+    settingsBannerLabel: "Yuqori e'lonlar lentasi matni",
+    settingsPhoneLabel: "Showroom aloqa telefoni",
+    saveSettingsBtn: "✓ Sozlamalarni saqlash",
+    footerRights: "© 2026 BICYCLES Flagship Store — Barcha huquqlar himoyalangan.",
     toastAdded: "savatga qo'shildi!",
     toastFavAdded: "❤️ Izbrannoega saqlandi!",
     toastFavRemoved: "🤍 Izbrannoedan olib tashlandi",
-    toastOrderOk: "📨 Buyurtma Telegram botga yuborildi!",
+    toastCompAdded: "⚖️ Taqqoslashga qo'shildi!",
+    toastCompMax: "⚠️ Maksimal 3 ta velosipedni taqqoslash mumkin!",
+    toastOrderOk: "📨 Buyurtma Telegram botga va CRM'ga yuborildi!",
     toastOrderErr: "❌ Telegramga yuborishda xatolik!",
     toastNetErr: "❌ Tarmoq xatosi yuz berdi!",
     toastMsgOk: "✅ Xabaringiz Telegramga yuborildi!",
-    toastAdminOk: "🔓 Admin Panelga xush kelibsiz!",
+    toastAdminOk: "🔓 Enterprise Admin Panelga xush kelibsiz!",
     toastBikeAdded: "🚲 Yangi velosiped katalogga qo'shildi!",
     toastBikeUpdated: "✅ Velosiped ma'lumotlari yangilandi!",
+    toastDuplicated: "📋 Mahsulot nusxalandi!",
     toastDeleted: "🗑️ Mahsulot o'chirildi",
     toastReset: "🔄 Standart katalog tiklandi",
+    toastSettingsSaved: "✅ Do'kon sozlamalari saqlandi!",
   },
   ru: {
+    topNoticeDefault: "🚚 Бесплатная доставка по Ташкенту за 24 часа • 💳 Рассрочка 0% до 12 месяцев",
     navHome: "Главная",
     navCatalog: "Каталог и Видео",
     navAbout: "О нас",
     navContact: "Контакты",
     navAdmin: "Админ-панель",
     favorites: "Избранное",
+    compare: "Сравнение",
+    cart: "Корзина",
     emptyFav: "Список избранного пуст. Нажмите ❤️ на понравившемся велосипеде!",
+    emptyCompare: "Нажмите ⚖️ на карточке велосипеда для сравнения (до 3 моделей).",
+    emptyCart: "Корзина пока пуста.",
     moveToCart: "В корзину",
     clearFav: "Очистить избранное",
-    cart: "Корзина",
-    savedCart: "Корзина",
-    emptyCart: "Корзина пока пуста.",
+    clearCompare: "Очистить сравнение",
+    clearCart: "Очистить корзину",
     total: "Итого:",
     yourName: "Ваше имя",
     yourPhone: "Телефон (+998...)",
     orderTelegram: "✈️ Оформить заказ в Telegram",
     sending: "Отправка...",
-    clearCart: "Очистить корзину",
-    heroTag: "✦ Премиум Коллекция 2026",
-    heroTitle: "Идеальный современный велосипед для любой дороги",
+    heroTag: "✦ 2026 FLAGSHIP SHOWROOM",
+    heroTitle: "Совершенство инженерии и современного дизайна",
     heroSub:
-      "Оригинальные горные, городские, электро и шоссейные велосипеды мировых брендов с гарантией 2 года и бесплатной доставкой.",
-    heroCatalogBtn: "Смотреть каталог и видео →",
-    heroContactBtn: "Получить консультацию",
-    popularTitle: "Популярные модели",
-    popularSub: "Самые продаваемые премиум-велосипеды (с фотогалереей и видеообзором)",
-    whyTitle: "Почему выбирают BICYCLES?",
-    whySub: "Преимущества и премиальный сервис для наших клиентов",
+      "Оригинальные горные, шоссейные, электро и городские велосипеды от ведущих мировых брендов. Гарантия 2 года, бесплатное ТО и доставка.",
+    heroCatalogBtn: "Смотреть коллекцию →",
+    heroCalcBtn: "Подобрать размер",
+    heroFloatRating: "5.0 Оценка клиентов",
+    heroFloatWarranty: "24 мес. Гарантия",
+    catSectionTitle: "Выберите по направлению",
+    catSectionSub: "Подберите свой стиль катания и откройте каталог",
+    calcTitle: "📐 Умный Калькулятор Размера Рамы",
+    calcSub: "Укажите ваш рост и стиль езды — мы точно подберем размер рамы и колес",
+    calcHeightLabel: "Ваш рост (см):",
+    calcStyleLabel: "Стиль катания:",
+    calcResultFrame: "Рекомендуемая рама:",
+    calcResultWheel: "Размер колес:",
+    calcShowBikesBtn: "Показать подходящие модели →",
+    popularTitle: "Флагманские и Популярные Модели",
+    popularSub: "Велосипеды с высшим рейтингом — с фотогалереей и видеообзором",
+    viewAllCatalogBtn: "Смотреть все 15+ моделей →",
+    whyTitle: "Почему выбирают BICYCLES Flagship?",
+    whySub: "Премиальный сервис и гарантии для каждого райдера",
+    reviewsTitle: "Отзывы Наших Клиентов",
+    reviewsSub: "Более 5 000 довольных велосипедистов в Ташкенте и по всему Узбекистану",
+    faqTitle: "Часто Задаваемые Вопросы (FAQ)",
+    faqSub: "Важная информация о покупке, гарантии и доставке",
     catalogTitle: "Полный каталог велосипедов",
-    catalogSub: "Листайте фото, смотрите видеообзоры и добавляйте в избранное или корзину",
-    searchPlaceholder: "🔍 Поиск по названию велосипеда...",
+    catalogSub: "Ищите, сортируйте по цене, сравнивайте и изучайте характеристики",
+    searchPlaceholder: "🔍 Введите название модели или бренда...",
+    sortDefault: "Сортировка: Рекомендуемые",
+    sortPriceAsc: "Цена: По возрастанию",
+    sortPriceDesc: "Цена: По убыванию",
+    sortRating: "Рейтинг: Высокий",
+    filterNewOnly: "✨ Только новинки",
+    filterDiscountOnly: "🏷️ Со скидкой",
     catAll: "Все",
     catMtb: "Горный велосипед (MTB)",
     catCity: "Городской велосипед",
@@ -168,24 +236,27 @@ const translations = {
     catBmx: "BMX / Трюковой",
     catKids: "Детский велосипед",
     galleryShowcaseTitle: "📸 Современный Шоурум и Фотогалерея",
-    galleryShowcaseSub: "Эксклюзивные кадры лучших моделей и комплектующих нашего магазина",
+    galleryShowcaseSub: "Эксклюзивные кадры лучших моделей и карбоновых деталей",
     videosTitle: "🎬 Видеообзоры и Тест-драйвы",
     videosSub: "10 полезных видео по выбору, технике езды и обслуживанию велосипедов",
     badgeNew: "Новинка",
-    badgeHit: "ХИТ",
+    badgeHit: "ТОП",
     videoReview: "▶ Видео",
-    viewPhotos: "🔍 Галерея",
+    quickView: "Подробнее",
     addToCart: "В корзину",
     inCart: "✓ В корзине (+1)",
     currency: "сум",
-    aboutTitle: "🚲 О магазине BICYCLES",
+    installmentTitle: "💳 Калькулятор Рассрочки 0%",
+    monthsLabel: "мес.",
+    perMonth: "/ в месяц",
+    aboutTitle: "🚲 О Флагманском Центре BICYCLES",
     aboutDesc:
-      "BICYCLES — ведущий центр современных велосипедов в Узбекистане. С 2020 года мы поставляем оригинальные модели мировых брендов: Trek, Specialized, Cannondale, Giant, Scott и Pinarello.",
+      "BICYCLES — первый премиальный шоурум велосипедов в Узбекистане. С 2020 года мы являемся официальным партнером Trek, Specialized, Cannondale, Giant, Scott, Bianchi и Pinarello.",
     statClients: "Довольных клиентов",
     statWarranty: "Официальная гарантия",
     statDelivery: "Быстрая доставка",
     statOriginal: "Оригинальные запчасти",
-    contactTitle: "📍 Свяжитесь с нами",
+    contactTitle: "📍 Флагманский Шоурум и Контакты",
     contactSub: "Есть вопросы? Оставьте сообщение — оно мгновенно поступит в наш Telegram-бот.",
     addressLabel: "Адрес:",
     addressVal: "г. Ташкент, Шайхантахурский район, ул. Навои 24",
@@ -196,88 +267,127 @@ const translations = {
     msgLabel: "Текст сообщения",
     msgPlaceholder: "По какому велосипеду нужна консультация?",
     sendMsgBtn: "Отправить в Telegram",
-    adminLoginTitle: "Вход в Панель Управления",
-    adminLoginSub: "Введите логин и пароль для управления каталогом и ценами",
-    loginLabel: "Логин",
+    adminLoginTitle: "Enterprise Центр Управления",
+    adminLoginSub: "Управление каталогом, ценами, CRM заказами и настройками магазина",
+    loginLabel: "Логин админа",
     loginPlaceholder: "Введите логин",
-    passLabel: "Пароль",
+    passLabel: "Секретный пароль",
     passPlaceholder: "Введите пароль",
-    loginBtn: "Войти в систему →",
+    loginBtn: "Войти в панель управления →",
     loginError: "Неверный логин или пароль!",
-    adminPanelTitle: "Центр Управления BICYCLES",
-    adminSubtitle: "Добавление, редактирование и контроль товаров в каталоге",
+    adminPanelTitle: "BICYCLES Enterprise Admin",
+    adminSubtitle: "Полное управление, аналитика, CRM заказы и контроль каталога",
     logoutBtn: "Выйти",
+    adminTabAnalytics: "📊 Аналитика",
+    adminTabProducts: "🚲 Товары",
+    adminTabOrders: "📦 Заказы CRM",
+    adminTabSettings: "⚙️ Настройки",
     statTotalBikes: "Всего моделей",
-    statNewBikes: "Новинки",
-    statHitBikes: "ХИТ модели",
     statTotalValue: "Стоимость каталога",
+    statAvgPrice: "Средняя цена",
+    statOrdersCount: "Всего заказов",
+    catDistributionTitle: "Распределение по категориям",
+    recentOrdersTitle: "Последние заказы",
     formAddTitle: "➕ Добавить новый велосипед",
     formEditTitle: "✏️ Редактировать велосипед",
     bikeNameLabel: "Название велосипеда",
     bikeNamePlaceholder: "Например: Scott Aspect 950",
     categoryLabel: "Категория",
     priceLabel: "Текущая цена (в сумах)",
-    pricePlaceholder: "Например: 7500000",
-    oldPriceLabel: "Старая цена (для скидки, необязательно)",
-    oldPricePlaceholder: "Например: 8200000",
+    oldPriceLabel: "Старая цена (необязательно)",
+    ratingLabel: "Рейтинг (4.5 - 5.0)",
+    weightLabel: "Вес (например: 11.4 кг)",
     specsLabel: "Технические характеристики",
-    specsPlaceholder: "Например: 29 дюймов, Shimano Deore 1x10",
-    imgLabel: "URL изображения (необязательно)",
-    videoLabel: "YouTube Embed URL (необязательно)",
+    imgLabel: "URL главного фото",
+    videoLabel: "YouTube Embed URL",
     markNewLabel: "Метка «Новинка»",
-    markHitLabel: "Метка «ХИТ»",
+    markHitLabel: "Метка «ТОП»",
     saveBikeBtn: "✓ Сохранить в каталог",
     updateBikeBtn: "✓ Сохранить изменения",
     cancelEditBtn: "Отмена",
     allBikesList: "Все товары в каталоге",
     adminSearchPlaceholder: "🔍 Поиск в списке админа...",
     resetDefaultsBtn: "Сбросить по умолчанию",
-    footerRights: "© 2026 BICYCLES Store — Все права защищены.",
+    noOrdersYet: "Заказов пока нет. Оформите тестовый заказ через корзину!",
+    settingsTitle: "⚙️ Общие Настройки Магазина",
+    settingsBannerLabel: "Текст верхней ленты объявлений",
+    settingsPhoneLabel: "Контактный телефон шоурума",
+    saveSettingsBtn: "✓ Сохранить настройки",
+    footerRights: "© 2026 BICYCLES Flagship Store — Все права защищены.",
     toastAdded: "добавлен в корзину!",
     toastFavAdded: "❤️ Добавлено в избранное!",
     toastFavRemoved: "🤍 Удалено из избранного",
-    toastOrderOk: "📨 Заказ отправлен в Telegram-бот!",
+    toastCompAdded: "⚖️ Добавлено к сравнению!",
+    toastCompMax: "⚠️ Можно сравнить максимум 3 велосипеда!",
+    toastOrderOk: "📨 Заказ отправлен в Telegram и CRM!",
     toastOrderErr: "❌ Ошибка при отправке в Telegram!",
     toastNetErr: "❌ Ошибка сети!",
     toastMsgOk: "✅ Ваше сообщение отправлено в Telegram!",
-    toastAdminOk: "🔓 Добро пожаловать в Админ-панель!",
+    toastAdminOk: "🔓 Добро пожаловать в Enterprise Admin!",
     toastBikeAdded: "🚲 Новый велосипед добавлен в каталог!",
     toastBikeUpdated: "✅ Данные велосипеда обновлены!",
+    toastDuplicated: "📋 Товар дублирован!",
     toastDeleted: "🗑️ Товар удален",
     toastReset: "🔄 Стандартный каталог восстановлен",
+    toastSettingsSaved: "✅ Настройки магазина сохранены!",
   },
   en: {
+    topNoticeDefault: "🚚 Free 24-hour delivery across Tashkent • 💳 0% Installment Plans up to 12 months",
     navHome: "Home",
     navCatalog: "Catalog & Videos",
     navAbout: "About Us",
     navContact: "Contact",
     navAdmin: "Admin Panel",
     favorites: "Favorites",
+    compare: "Compare",
+    cart: "Cart",
     emptyFav: "Your favorites list is empty. Tap ❤️ on any bicycle you love!",
+    emptyCompare: "Tap ⚖️ on any bicycle card to compare side by side (up to 3 bikes).",
+    emptyCart: "Your cart is currently empty.",
     moveToCart: "Move to Cart",
     clearFav: "Clear Favorites",
-    cart: "Cart",
-    savedCart: "Cart",
-    emptyCart: "Your cart is currently empty.",
+    clearCompare: "Clear Comparison",
+    clearCart: "Clear Cart",
     total: "Total:",
     yourName: "Your Name",
     yourPhone: "Phone (+998...)",
     orderTelegram: "✈️ Order via Telegram",
     sending: "Sending...",
-    clearCart: "Clear Cart",
-    heroTag: "✦ 2026 Premium Collection",
-    heroTitle: "The perfect modern bicycle for every road",
+    heroTag: "✦ 2026 FLAGSHIP SHOWROOM",
+    heroTitle: "Where precision engineering meets timeless design",
     heroSub:
-      "Original mountain, city, electric, and road bikes from top global brands with a 2-year official warranty and free delivery.",
-    heroCatalogBtn: "Explore Catalog & Videos →",
-    heroContactBtn: "Get Advice",
-    popularTitle: "Popular Models",
-    popularSub: "Best-selling premium bicycles with multi-photo gallery & video reviews",
-    whyTitle: "Why Choose BICYCLES?",
-    whySub: "Benefits and flagship service built for riders",
+      "Authentic mountain, road, electric, and city bicycles from the world's finest brands. 2-year official warranty, free tuning, and doorstep delivery.",
+    heroCatalogBtn: "Explore Collection →",
+    heroCalcBtn: "Calculate Frame Size",
+    heroFloatRating: "5.0 Rider Rating",
+    heroFloatWarranty: "24-Mo Official Warranty",
+    catSectionTitle: "Shop by Discipline",
+    catSectionSub: "Choose your riding style and jump straight into matching bikes",
+    calcTitle: "📐 Smart Frame & Wheel Size Calculator",
+    calcSub: "Enter your height and riding style — we will calculate your exact frame size",
+    calcHeightLabel: "Your Height (cm):",
+    calcStyleLabel: "Riding Discipline:",
+    calcResultFrame: "Recommended Frame:",
+    calcResultWheel: "Wheel Diameter:",
+    calcShowBikesBtn: "View Matching Bikes →",
+    popularTitle: "Flagship & Popular Models",
+    popularSub: "Top-rated bicycles with multi-photo gallery & video reviews",
+    viewAllCatalogBtn: "View All 15+ Models →",
+    whyTitle: "Why Choose BICYCLES Flagship?",
+    whySub: "Unmatched service standards and guarantees for every rider",
+    reviewsTitle: "Verified Rider Reviews",
+    reviewsSub: "Over 5,000 happy cyclists across Tashkent and Uzbekistan",
+    faqTitle: "Frequently Asked Questions (FAQ)",
+    faqSub: "Everything you need to know about ordering, warranty, and delivery",
     catalogTitle: "Full Bicycle Catalog",
-    catalogSub: "Switch photos, watch video reviews, and save to Favorites or Cart",
-    searchPlaceholder: "🔍 Search bicycle by name...",
+    catalogSub: "Search, sort by price, compare specs, and inspect details",
+    searchPlaceholder: "🔍 Search by model or brand name...",
+    sortDefault: "Sort: Featured",
+    sortPriceAsc: "Price: Low to High",
+    sortPriceDesc: "Price: High to Low",
+    sortRating: "Rating: Highest First",
+    filterNewOnly: "✨ New Arrivals",
+    filterDiscountOnly: "🏷️ On Sale",
     catAll: "All",
     catMtb: "Mountain Bike (MTB)",
     catCity: "City Bike",
@@ -285,25 +395,28 @@ const translations = {
     catEbike: "Electric Bike",
     catBmx: "BMX / Freestyle",
     catKids: "Kids Bike",
-    galleryShowcaseTitle: "📸 Modern Showroom & Photo Gallery",
-    galleryShowcaseSub: "Exclusive high-resolution shots of flagship models and components",
+    galleryShowcaseTitle: "📸 Modern Showroom Photo Gallery",
+    galleryShowcaseSub: "Exclusive high-resolution shots of flagship models and carbon details",
     videosTitle: "🎬 Video Reviews & Test Rides",
     videosSub: "10 helpful videos on choosing, riding techniques, and bike maintenance",
     badgeNew: "New",
     badgeHit: "TOP",
     videoReview: "▶ Video",
-    viewPhotos: "🔍 Gallery",
+    quickView: "Quick View",
     addToCart: "Add to Cart",
     inCart: "✓ In Cart (+1)",
     currency: "UZS",
-    aboutTitle: "🚲 About BICYCLES Store",
+    installmentTitle: "💳 0% Installment Calculator",
+    monthsLabel: "mo",
+    perMonth: "/ month",
+    aboutTitle: "🚲 About BICYCLES Flagship Center",
     aboutDesc:
-      "BICYCLES is a leading modern bicycle center in Uzbekistan. Since 2020, we have been supplying original models from world-renowned brands such as Trek, Specialized, Cannondale, Giant, Scott, and Pinarello.",
+      "BICYCLES is Uzbekistan's premier flagship bicycle showroom. Since 2020, we have been an authorized partner of Trek, Specialized, Cannondale, Giant, Scott, Bianchi, and Pinarello.",
     statClients: "Happy Riders",
     statWarranty: "Official Warranty",
     statDelivery: "Fast Delivery",
     statOriginal: "Original Parts",
-    contactTitle: "📍 Contact Us",
+    contactTitle: "📍 Flagship Showroom & Contact",
     contactSub: "Have questions? Leave a message — it goes straight to our Telegram bot.",
     addressLabel: "Address:",
     addressVal: "24 Navoi Street, Shaykhontohur District, Tashkent",
@@ -314,55 +427,69 @@ const translations = {
     msgLabel: "Message",
     msgPlaceholder: "Which bicycle would you like to know more about?",
     sendMsgBtn: "Send to Telegram",
-    adminLoginTitle: "Admin Dashboard Login",
-    adminLoginSub: "Sign in to manage catalog items, pricing, and media",
-    loginLabel: "Login",
+    adminLoginTitle: "Enterprise Control Center",
+    adminLoginSub: "Manage catalog inventory, pricing, CRM orders, and storefront settings",
+    loginLabel: "Admin Login",
     loginPlaceholder: "Enter login",
-    passLabel: "Password",
+    passLabel: "Secret Password",
     passPlaceholder: "Enter password",
-    loginBtn: "Sign In →",
+    loginBtn: "Access Dashboard →",
     loginError: "Invalid login or password!",
-    adminPanelTitle: "BICYCLES Control Center",
-    adminSubtitle: "Add, edit, and organize bicycles in your storefront",
+    adminPanelTitle: "BICYCLES Enterprise Admin",
+    adminSubtitle: "Full management, analytics, CRM orders, and catalog control",
     logoutBtn: "Logout",
+    adminTabAnalytics: "📊 Analytics",
+    adminTabProducts: "🚲 Products",
+    adminTabOrders: "📦 Orders CRM",
+    adminTabSettings: "⚙️ Settings",
     statTotalBikes: "Total Models",
-    statNewBikes: "New Arrivals",
-    statHitBikes: "TOP Models",
     statTotalValue: "Catalog Value",
+    statAvgPrice: "Average Price",
+    statOrdersCount: "Total Orders",
+    catDistributionTitle: "Distribution by Category",
+    recentOrdersTitle: "Recent Customer Orders",
     formAddTitle: "➕ Add New Bicycle",
     formEditTitle: "✏️ Edit Bicycle",
     bikeNameLabel: "Bicycle Name",
     bikeNamePlaceholder: "e.g. Scott Aspect 950",
     categoryLabel: "Category",
     priceLabel: "Current Price (in UZS)",
-    pricePlaceholder: "e.g. 7500000",
     oldPriceLabel: "Old Price (optional)",
-    oldPricePlaceholder: "e.g. 8200000",
+    ratingLabel: "Rating (4.5 - 5.0)",
+    weightLabel: "Weight (e.g. 11.4 kg)",
     specsLabel: "Specifications",
-    specsPlaceholder: "e.g. 29 inch, Shimano Deore 1x10",
-    imgLabel: "Image URL (optional)",
-    videoLabel: "YouTube Embed Video URL (optional)",
+    imgLabel: "Main Image URL",
+    videoLabel: "YouTube Embed Video URL",
     markNewLabel: "«New» Badge",
     markHitLabel: "«TOP» Badge",
     saveBikeBtn: "✓ Save to Catalog",
     updateBikeBtn: "✓ Save Changes",
     cancelEditBtn: "Cancel",
     allBikesList: "All Products in Catalog",
-    adminSearchPlaceholder: "🔍 Filter admin list...",
+    adminSearchPlaceholder: "🔍 Search admin inventory...",
     resetDefaultsBtn: "Restore Defaults",
-    footerRights: "© 2026 BICYCLES Store — All rights reserved.",
+    noOrdersYet: "No orders yet. Place a test order via the cart drawer!",
+    settingsTitle: "⚙️ General Storefront Settings",
+    settingsBannerLabel: "Top Announcement Bar Text",
+    settingsPhoneLabel: "Showroom Contact Phone",
+    saveSettingsBtn: "✓ Save Settings",
+    footerRights: "© 2026 BICYCLES Flagship Store — All rights reserved.",
     toastAdded: "added to cart!",
     toastFavAdded: "❤️ Saved to Favorites!",
     toastFavRemoved: "🤍 Removed from Favorites",
-    toastOrderOk: "📨 Order sent to Telegram bot!",
+    toastCompAdded: "⚖️ Added to Comparison!",
+    toastCompMax: "⚠️ You can compare up to 3 bikes at once!",
+    toastOrderOk: "📨 Order sent to Telegram & CRM!",
     toastOrderErr: "❌ Failed to send to Telegram!",
     toastNetErr: "❌ Network error occurred!",
     toastMsgOk: "✅ Your message was sent to Telegram!",
-    toastAdminOk: "🔓 Welcome to Admin Dashboard!",
+    toastAdminOk: "🔓 Welcome to Enterprise Admin!",
     toastBikeAdded: "🚲 New bicycle added to catalog!",
     toastBikeUpdated: "✅ Bicycle updated successfully!",
+    toastDuplicated: "📋 Product duplicated!",
     toastDeleted: "🗑️ Product deleted",
     toastReset: "🔄 Default catalog restored",
+    toastSettingsSaved: "✅ Storefront settings saved!",
   },
 };
 
@@ -374,6 +501,7 @@ const initialBikesData = [
     price: 6800000,
     oldPrice: 7500000,
     rating: "4.9",
+    weight: "13.2 kg",
     isNew: true,
     isHit: true,
     image: "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=900&q=85",
@@ -396,6 +524,7 @@ const initialBikesData = [
     price: 8200000,
     oldPrice: 8900000,
     rating: "4.8",
+    weight: "10.6 kg",
     isNew: false,
     isHit: true,
     image: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=900&q=85",
@@ -418,6 +547,7 @@ const initialBikesData = [
     price: 11500000,
     oldPrice: 12600000,
     rating: "5.0",
+    weight: "8.9 kg",
     isNew: true,
     isHit: true,
     image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=85",
@@ -440,6 +570,7 @@ const initialBikesData = [
     price: 7400000,
     oldPrice: 8000000,
     rating: "4.8",
+    weight: "13.5 kg",
     isNew: true,
     isHit: false,
     image: "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=900&q=85",
@@ -462,6 +593,7 @@ const initialBikesData = [
     price: 9900000,
     oldPrice: 10800000,
     rating: "4.9",
+    weight: "12.4 kg",
     isNew: false,
     isHit: true,
     image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=900&q=85",
@@ -484,6 +616,7 @@ const initialBikesData = [
     price: 16500000,
     oldPrice: 18000000,
     rating: "5.0",
+    weight: "21.0 kg",
     isNew: true,
     isHit: true,
     image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=85",
@@ -506,6 +639,7 @@ const initialBikesData = [
     price: 13200000,
     oldPrice: 14100000,
     rating: "4.9",
+    weight: "8.6 kg",
     isNew: true,
     isHit: false,
     image: "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=900&q=85",
@@ -528,6 +662,7 @@ const initialBikesData = [
     price: 4200000,
     oldPrice: 4700000,
     rating: "4.7",
+    weight: "11.8 kg",
     isNew: true,
     isHit: false,
     image: "https://images.unsplash.com/photo-1529422643029-d4585747aaf2?auto=format&fit=crop&w=900&q=85",
@@ -550,6 +685,7 @@ const initialBikesData = [
     price: 6300000,
     oldPrice: 6900000,
     rating: "4.8",
+    weight: "13.8 kg",
     isNew: false,
     isHit: false,
     image: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=900&q=85",
@@ -572,6 +708,7 @@ const initialBikesData = [
     price: 2300000,
     oldPrice: 2700000,
     rating: "4.9",
+    weight: "9.4 kg",
     isNew: false,
     isHit: true,
     image: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=85",
@@ -594,6 +731,7 @@ const initialBikesData = [
     price: 24500000,
     oldPrice: 27000000,
     rating: "5.0",
+    weight: "6.9 kg",
     isNew: true,
     isHit: true,
     image: "https://images.unsplash.com/photo-1475666675596-cca2035b3d79?auto=format&fit=crop&w=900&q=85",
@@ -616,6 +754,7 @@ const initialBikesData = [
     price: 14200000,
     oldPrice: 15500000,
     rating: "4.8",
+    weight: "19.8 kg",
     isNew: true,
     isHit: false,
     image: "https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=900&q=85",
@@ -783,11 +922,7 @@ const featuresData = [
   {
     id: 1,
     icon: "🚚",
-    title: {
-      uz: "Bepul yetkazib berish",
-      ru: "Бесплатная доставка",
-      en: "Free Doorstep Delivery",
-    },
+    title: { uz: "Bepul yetkazib berish", ru: "Бесплатная доставка", en: "Free Doorstep Delivery" },
     description: {
       uz: "Toshkent shahri bo'ylab 24 soat ichida eshigingizgacha bepul yetkazib beramiz.",
       ru: "Бесплатно доставим до вашей двери по Ташкенту в течение 24 часов.",
@@ -797,11 +932,7 @@ const featuresData = [
   {
     id: 2,
     icon: "🛡️",
-    title: {
-      uz: "2 yillik rasmiy kafolat",
-      ru: "Официальная гарантия 2 года",
-      en: "2-Year Official Warranty",
-    },
+    title: { uz: "2 yillik rasmiy kafolat", ru: "Официальная гарантия 2 года", en: "2-Year Official Warranty" },
     description: {
       uz: "Barcha velosiped ramalari va asosiy ehtiyot qismlariga 24 oylik kafolat beriladi.",
       ru: "На все рамы и основные комплектующие предоставляется гарантия 24 месяца.",
@@ -811,11 +942,7 @@ const featuresData = [
   {
     id: 3,
     icon: "🔧",
-    title: {
-      uz: "Bepul texnik ko'rik",
-      ru: "Бесплатное ТО",
-      en: "Free Maintenance Check",
-    },
+    title: { uz: "Bepul texnik ko'rik", ru: "Бесплатное ТО", en: "Free Maintenance Check" },
     description: {
       uz: "Xariddan so'ng dastlabki 6 oy davomida ustaxonamizda bepul sozlash xizmati.",
       ru: "Бесплатная настройка и обслуживание в нашей мастерской первые 6 месяцев.",
@@ -825,17 +952,124 @@ const featuresData = [
   {
     id: 4,
     icon: "💳",
-    title: {
-      uz: "Bo'lib to'lash imkoniyati",
-      ru: "Рассрочка без переплат",
-      en: "Flexible Installments",
-    },
+    title: { uz: "Bo'lib to'lash imkoniyati", ru: "Рассрочка без переплат", en: "Flexible Installments" },
     description: {
       uz: "Boshlang'ich to'lovsiz 12 oygacha muddatli to'lov asosida xarid qiling.",
       ru: "Покупайте в рассрочку до 12 месяцев без первоначального взноса.",
       en: "Buy on installment plans up to 12 months with zero down payment.",
     },
   },
+  {
+    id: 5,
+    icon: "🎯",
+    title: { uz: "Individual Bike-Fitting", ru: "Индивидуальный Bike-Fitting", en: "Custom Bike-Fitting" },
+    description: {
+      uz: "Bo'yingiz va gavda tuzilishingizga mos o'rindiq va rul balandligini sozlab beramiz.",
+      ru: "Настроим высоту седла и руля индивидуально под ваш рост и посадку.",
+      en: "We calibrate saddle and handlebar geometry to match your exact posture.",
+    },
+  },
+  {
+    id: 6,
+    icon: "🔄",
+    title: { uz: "Trade-In dasturi", ru: "Программа Trade-In", en: "Trade-In Upgrade" },
+    description: {
+      uz: "Eski velosipedingizni topshirib, yangi 2026 modelni chegirma bilan oling.",
+      ru: "Сдайте старый велосипед и получите скидку на новую модель 2026 года.",
+      en: "Trade in your previous bicycle and upgrade to a 2026 model with a discount.",
+    },
+  },
+];
+
+const reviewsData = [
+  {
+    id: 1,
+    name: "Jasurbek Karimov",
+    bike: "Trek Marlin 7 Gen 3",
+    rating: "★★★★★",
+    text: {
+      uz: "Sayt orqali buyurtma berdim, 3 soatda uyimgacha yig'ilgan va sozlangan holda olib kelishdi. Sifati zo'r!",
+      ru: "Заказал через сайт, привезли за 3 часа уже собранным и настроенным. Качество на высоте!",
+      en: "Ordered via the website and received it fully assembled and tuned within 3 hours. Top quality!",
+    },
+  },
+  {
+    id: 2,
+    name: "Malika Rustamova",
+    bike: "Specialized Sirrus X 4.0",
+    rating: "★★★★★",
+    text: {
+      uz: "Shahar bo'ylab haydash uchun juda yengil va qulay velosiped. Kalkulyator orqali M o'lchamini aniq topdim.",
+      ru: "Очень легкий и комфортный велосипед для города. Калькулятор точно подсказал размер M.",
+      en: "Super lightweight and smooth for city rides. The frame calculator nailed my M size.",
+    },
+  },
+  {
+    id: 3,
+    name: "Sardor Alimov",
+    bike: "Pinarello Dogma F Carbon",
+    rating: "★★★★★",
+    text: {
+      uz: "Original karbon rama va Dura-Ace uzatmalar tizimi. Toshkentdagi eng zo'r velosiped showroomi!",
+      ru: "Оригинальная карбоновая рама и трансмиссия Dura-Ace. Лучший велошоурум в Ташкенте!",
+      en: "Authentic carbon frame and Dura-Ace shifting. Hands down the finest bike showroom in Tashkent!",
+    },
+  },
+];
+
+const faqData = [
+  {
+    id: 1,
+    q: {
+      uz: "Velosipedlar yig'ilgan holda yetkazib beriladimi?",
+      ru: "Велосипеды доставляются в собранном виде?",
+      en: "Are bicycles delivered fully assembled?",
+    },
+    a: {
+      uz: "Ha, har bir velosiped ustalarimiz tomonidan to'liq yig'iladi, tormoz va tezlik uzatmalari sozlanib, tayyor holda yetkaziladi.",
+      ru: "Да, каждый велосипед полностью собирается и настраивается нашими мастерами перед доставкой.",
+      en: "Yes, every bicycle is assembled, brake-tested, and derailleur-tuned by our mechanics before delivery.",
+    },
+  },
+  {
+    id: 2,
+    q: {
+      uz: "Bo'lib to'lash (muddatli to'lov) shartlari qanday?",
+      ru: "Какие условия рассрочки?",
+      en: "How do the installment plans work?",
+    },
+    a: {
+      uz: "Boshlang'ich to'lovsiz 3, 6 yoki 12 oyga bo'lib to'lash imkoniyati mavjud. Faqat pasport va bank kartasi kifoya.",
+      ru: "Доступна рассрочка на 3, 6 или 12 месяцев без первоначального взноса. Нужен только паспорт и карта.",
+      en: "You can split payments over 3, 6, or 12 months with 0% down payment using just your ID and bank card.",
+    },
+  },
+  {
+    id: 3,
+    q: {
+      uz: "Kafolat nimalarni o'z ichiga oladi?",
+      ru: "Что покрывает официальная гарантия?",
+      en: "What does the 2-year warranty cover?",
+    },
+    a: {
+      uz: "Ramaga 24 oy rasmiy kafolat beriladi hamda dastlabki 6 oy ichida barcha texnik ko'rik va sozlashlar mutlaqo bepul.",
+      ru: "На раму действует гарантия 24 месяца, а первые 6 месяцев все ТО и настройки полностью бесплатны.",
+      en: "The frame is covered for 24 months, plus all tune-ups and inspections are 100% free during the first 6 months.",
+    },
+  },
+];
+
+const brandsList = [
+  "TREK",
+  "SPECIALIZED",
+  "CANNONDALE",
+  "PINARELLO",
+  "SCOTT",
+  "GIANT",
+  "BIANCHI",
+  "CUBE",
+  "MERIDA",
+  "VANMOOF",
 ];
 
 const getLocalized = (val, lang) => {
@@ -852,9 +1086,11 @@ const BikeCard = ({
   onAddToCart,
   isSaved,
   isFavorite,
+  isCompared,
   onToggleFavorite,
+  onToggleCompare,
   onWatchVideo,
-  onOpenGallery,
+  onOpenQuickView,
 }) => {
   const photos = bike.gallery && bike.gallery.length > 0 ? bike.gallery : [bike.image];
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
@@ -863,28 +1099,47 @@ const BikeCard = ({
   const specsText = getLocalized(bike.specs, lang);
   const currentImg = photos[activePhotoIdx] || bike.image;
 
+  const discountPct =
+    bike.oldPrice && bike.oldPrice > bike.price
+      ? Math.round(((bike.oldPrice - bike.price) / bike.oldPrice) * 100)
+      : 0;
+
   return (
     <div className="bike-card">
       <div className="bike-card__img-wrap">
         <div className="bike-card__badges">
           {bike.isNew && <span className="bike-card__badge badge--new">{t.badgeNew}</span>}
           {bike.isHit && <span className="bike-card__badge badge--hit">{t.badgeHit}</span>}
-          {bike.rating && <span className="bike-card__badge badge--rating">★ {bike.rating}</span>}
+          {discountPct > 0 && (
+            <span className="bike-card__badge badge--sale">-{discountPct}%</span>
+          )}
+          {bike.rating && (
+            <span className="bike-card__badge badge--rating">★ {bike.rating}</span>
+          )}
         </div>
 
-        <button
-          className={`bike-card__fav-btn ${isFavorite ? "active" : ""}`}
-          onClick={() => onToggleFavorite(bike)}
-          title={t.favorites}
-        >
-          {isFavorite ? "❤️" : "🤍"}
-        </button>
+        <div className="bike-card__top-right">
+          <button
+            className={`bike-card__circle-btn ${isFavorite ? "fav-active" : ""}`}
+            onClick={() => onToggleFavorite(bike)}
+            title={t.favorites}
+          >
+            {isFavorite ? "❤️" : "🤍"}
+          </button>
+          <button
+            className={`bike-card__circle-btn ${isCompared ? "comp-active" : ""}`}
+            onClick={() => onToggleCompare(bike)}
+            title={t.compare}
+          >
+            ⚖️
+          </button>
+        </div>
 
         <img
           src={currentImg}
           alt={bike.title}
           className="bike-card__img"
-          onClick={() => onOpenGallery(bike, activePhotoIdx)}
+          onClick={() => onOpenQuickView(bike)}
           onError={(e) => {
             e.target.src = "https://via.placeholder.com/400x260?text=BICYCLES";
           }}
@@ -906,14 +1161,14 @@ const BikeCard = ({
         )}
 
         <div className="bike-card__media-actions">
-          <button
-            className="media-pill"
-            onClick={() => onOpenGallery(bike, activePhotoIdx)}
-          >
-            {t.viewPhotos} ({photos.length})
+          <button className="media-pill" onClick={() => onOpenQuickView(bike)}>
+            🔍 {t.quickView}
           </button>
           {bike.videoUrl && (
-            <button className="media-pill media-pill--video" onClick={() => onWatchVideo(bike)}>
+            <button
+              className="media-pill media-pill--video"
+              onClick={() => onWatchVideo(bike)}
+            >
               {t.videoReview}
             </button>
           )}
@@ -921,8 +1176,13 @@ const BikeCard = ({
       </div>
 
       <div className="bike-card__body">
-        <span className="bike-card__category">{categoryLabel}</span>
-        <h3 className="bike-card__title">{bike.title}</h3>
+        <div className="bike-card__meta-row">
+          <span className="bike-card__category">{categoryLabel}</span>
+          {bike.weight && <span className="bike-card__weight">⚖ {bike.weight}</span>}
+        </div>
+        <h3 className="bike-card__title" onClick={() => onOpenQuickView(bike)}>
+          {bike.title}
+        </h3>
         <p className="bike-card__specs">{specsText}</p>
         <div className="bike-card__footer">
           <div className="price-stack">
@@ -947,22 +1207,17 @@ const BikeCard = ({
   );
 };
 
-const FeatureCard = ({ icon, title, description }) => (
-  <div className="feature-card">
-    <div className="feature-card__icon">{icon}</div>
-    <h3 className="feature-card__title">{title}</h3>
-    <p className="feature-card__desc">{description}</p>
-  </div>
-);
-
-const CART_KEY = "bicycles_cart_v7";
-const FAV_KEY = "bicycles_favorites_v7";
-const BIKES_KEY = "bicycles_items_v7";
+const CART_KEY = "bicycles_cart_v8";
+const FAV_KEY = "bicycles_favorites_v8";
+const BIKES_KEY = "bicycles_items_v8";
+const ORDERS_KEY = "bicycles_orders_crm_v8";
+const SETTINGS_KEY = "bicycles_store_settings_v8";
 const LANG_KEY = "bicycles_lang";
 
 export default function App() {
   const [activePage, setActivePage] = useState("home");
   const adminFormRef = useRef(null);
+  const calcSectionRef = useRef(null);
 
   const [lang, setLang] = useState(() => {
     const saved = localStorage.getItem(LANG_KEY);
@@ -974,6 +1229,25 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem(LANG_KEY, lang);
   }, [lang]);
+
+  // Do'kon sozlamalari (Admin paneldan boshqariladi)
+  const [storeSettings, setStoreSettings] = useState(() => {
+    try {
+      const saved = localStorage.getItem(SETTINGS_KEY);
+      return saved
+        ? JSON.parse(saved)
+        : {
+            bannerText: "",
+            showroomPhone: "+998 (90) 123-45-67",
+          };
+    } catch {
+      return { bannerText: "", showroomPhone: "+998 (90) 123-45-67" };
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(storeSettings));
+  }, [storeSettings]);
 
   const [bikes, setBikes] = useState(() => {
     try {
@@ -1002,10 +1276,42 @@ export default function App() {
     }
   });
 
+  // CRM Buyurtmalar tarixi (Admin panel uchun)
+  const [ordersHistory, setOrdersHistory] = useState(() => {
+    try {
+      const saved = localStorage.getItem(ORDERS_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem(ORDERS_KEY, JSON.stringify(ordersHistory));
+  }, [ordersHistory]);
+
+  const [compareList, setCompareList] = useState([]);
+  const [isCompareOpen, setIsCompareOpen] = useState(false);
+
+  // Katalog filtrlari va saralash
   const [selectedCategoryKey, setSelectedCategoryKey] = useState("ALL");
   const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState("default");
+  const [onlyNew, setOnlyNew] = useState(false);
+  const [onlyDiscount, setOnlyDiscount] = useState(false);
+
+  // Modallar
   const [activeVideoBike, setActiveVideoBike] = useState(null);
-  const [galleryModal, setGalleryModal] = useState(null);
+  const [quickViewBike, setQuickViewBike] = useState(null);
+  const [quickViewPhotoIdx, setQuickViewPhotoIdx] = useState(0);
+  const [installmentMonths, setInstallmentMonths] = useState(12);
+
+  // Aqlli O'lcham Kalkulyatori holatlari
+  const [riderHeight, setRiderHeight] = useState(175);
+  const [riderStyleKey, setRiderStyleKey] = useState("catMtb");
+
+  // FAQ Accordion
+  const [openFaqId, setOpenFaqId] = useState(1);
 
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isFavOpen, setIsFavOpen] = useState(false);
@@ -1019,25 +1325,30 @@ export default function App() {
   const [contactPhone, setContactPhone] = useState("");
   const [contactMessage, setContactMessage] = useState("");
 
-  // Admin Panel (login: salom, parol: 321)
+  // Enterprise Admin Panel (login: salom, parol: 321)
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [adminTab, setAdminTab] = useState("analytics"); // analytics | products | orders | settings
   const [loginInput, setLoginInput] = useState("");
   const [passwordInput, setPasswordInput] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState("");
 
-  // Admin mahsulot qo'shish va tahrirlash holatlari
   const [editingBikeId, setEditingBikeId] = useState(null);
   const [newTitle, setNewTitle] = useState("");
   const [newCategoryKey, setNewCategoryKey] = useState("catMtb");
   const [newPrice, setNewPrice] = useState("");
   const [newOldPrice, setNewOldPrice] = useState("");
+  const [newRating, setNewRating] = useState("5.0");
+  const [newWeight, setNewWeight] = useState("12.5 kg");
   const [newSpecs, setNewSpecs] = useState("");
   const [newImage, setNewImage] = useState("");
   const [newVideoUrl, setNewVideoUrl] = useState("");
   const [markNew, setMarkNew] = useState(true);
   const [markHit, setMarkHit] = useState(false);
   const [adminSearch, setAdminSearch] = useState("");
+
+  const [tempBanner, setTempBanner] = useState(storeSettings.bannerText);
+  const [tempPhone, setTempPhone] = useState(storeSettings.showroomPhone);
 
   useEffect(() => {
     localStorage.setItem(CART_KEY, JSON.stringify(cartItems));
@@ -1066,6 +1377,21 @@ export default function App() {
         showToast(t.toastFavAdded);
         return [bike, ...prev];
       }
+    });
+  };
+
+  const handleToggleCompare = (bike) => {
+    setCompareList((prev) => {
+      const exists = prev.some((item) => item.id === bike.id);
+      if (exists) {
+        return prev.filter((item) => item.id !== bike.id);
+      }
+      if (prev.length >= 3) {
+        showToast(t.toastCompMax);
+        return prev;
+      }
+      showToast(t.toastCompAdded);
+      return [...prev, bike];
     });
   };
 
@@ -1117,6 +1443,18 @@ export default function App() {
     const text = `🚲 YANGI BUYURTMA (BICYCLES | ${lang.toUpperCase()})\n\n👤 Mijoz: ${orderName}\n📞 Telefon: ${orderPhone}\n\n🛒 Buyurtmalar:\n${list}\n\n💰 Jami: ${totalPrice.toLocaleString(
       "uz-UZ"
     )} so'm`;
+
+    // CRM jurnaliga ham yozamiz
+    const newOrderRecord = {
+      id: Date.now(),
+      customer: orderName,
+      phone: orderPhone,
+      items: cartItems.map((i) => `${i.title} (${i.qty}x)`).join(", "),
+      total: totalPrice,
+      status: "Yangi",
+      date: new Date().toLocaleString("uz-UZ"),
+    };
+    setOrdersHistory((prev) => [newOrderRecord, ...prev]);
 
     try {
       const ok = await sendToTelegram(text);
@@ -1180,6 +1518,8 @@ export default function App() {
     setNewCategoryKey("catMtb");
     setNewPrice("");
     setNewOldPrice("");
+    setNewRating("5.0");
+    setNewWeight("12.5 kg");
     setNewSpecs("");
     setNewImage("");
     setNewVideoUrl("");
@@ -1193,14 +1533,30 @@ export default function App() {
     setNewCategoryKey(bike.categoryKey || "catMtb");
     setNewPrice(String(bike.price));
     setNewOldPrice(bike.oldPrice ? String(bike.oldPrice) : "");
+    setNewRating(bike.rating || "4.9");
+    setNewWeight(bike.weight || "12.5 kg");
     setNewSpecs(getLocalized(bike.specs, lang));
     setNewImage(bike.image || "");
     setNewVideoUrl(bike.videoUrl || "");
     setMarkNew(Boolean(bike.isNew));
     setMarkHit(Boolean(bike.isHit));
-    if (adminFormRef.current) {
-      adminFormRef.current.scrollIntoView({ behavior: "smooth" });
-    }
+    setAdminTab("products");
+    setTimeout(() => {
+      if (adminFormRef.current) {
+        adminFormRef.current.scrollIntoView({ behavior: "smooth" });
+      }
+    }, 100);
+  };
+
+  const handleDuplicateBike = (bike) => {
+    const copy = {
+      ...bike,
+      id: Date.now(),
+      title: `${bike.title} (Pro Edition)`,
+      isNew: true,
+    };
+    setBikes((prev) => [copy, ...prev]);
+    showToast(t.toastDuplicated);
   };
 
   const handleSaveBike = (e) => {
@@ -1220,6 +1576,8 @@ export default function App() {
                 categoryKey: newCategoryKey,
                 price: Number(newPrice),
                 oldPrice: newOldPrice ? Number(newOldPrice) : null,
+                rating: newRating || "4.9",
+                weight: newWeight || "12.5 kg",
                 isNew: markNew,
                 isHit: markHit,
                 specs: newSpecs || item.specs,
@@ -1238,10 +1596,11 @@ export default function App() {
         categoryKey: newCategoryKey,
         price: Number(newPrice),
         oldPrice: newOldPrice ? Number(newOldPrice) : Math.round(Number(newPrice) * 1.12),
-        rating: "5.0",
+        rating: newRating || "5.0",
+        weight: newWeight || "12.2 kg",
         isNew: markNew,
         isHit: markHit,
-        specs: newSpecs || "2026 Premium Model, 2 yillik rasmiy kafolat",
+        specs: newSpecs || "2026 Flagship Model, 2 yillik rasmiy kafolat",
         image: defaultImg,
         gallery: [
           defaultImg,
@@ -1253,31 +1612,70 @@ export default function App() {
       setBikes((prev) => [created, ...prev]);
       showToast(t.toastBikeAdded);
     }
-
     resetAdminForm();
   };
 
+  // Aqlli rama o'lchami hisoblash
+  const getRecommendedSize = () => {
+    if (riderHeight < 155) return { frame: "XS (14\" / 48 sm)", wheel: "26\" / 27.5\"" };
+    if (riderHeight < 168) return { frame: "S (16\" / 51 sm)", wheel: "27.5\" / 29\"" };
+    if (riderHeight < 178) return { frame: "M (18\" / 54 sm)", wheel: "29\" / 700c" };
+    if (riderHeight < 188) return { frame: "L (20\" / 56 sm)", wheel: "29\" / 700c" };
+    return { frame: "XL (22\" / 59 sm)", wheel: "29\" / 700c" };
+  };
+
+  const sizeRec = getRecommendedSize();
+
   const categoryKeys = ["ALL", "catMtb", "catCity", "catRoad", "catEbike", "catBmx", "catKids"];
 
-  const filteredBikes = bikes.filter((b) => {
-    const matchCat = selectedCategoryKey === "ALL" || b.categoryKey === selectedCategoryKey;
-    const matchSearch = b.title.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchCat && matchSearch;
-  });
+  const filteredBikes = bikes
+    .filter((b) => {
+      const matchCat = selectedCategoryKey === "ALL" || b.categoryKey === selectedCategoryKey;
+      const matchSearch = b.title.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchNew = !onlyNew || b.isNew;
+      const matchDiscount = !onlyDiscount || (b.oldPrice && b.oldPrice > b.price);
+      return matchCat && matchSearch && matchNew && matchDiscount;
+    })
+    .sort((a, b) => {
+      if (sortBy === "priceAsc") return a.price - b.price;
+      if (sortBy === "priceDesc") return b.price - a.price;
+      if (sortBy === "rating") return Number(b.rating || 0) - Number(a.rating || 0);
+      return 0;
+    });
 
   const adminFilteredBikes = bikes.filter((b) =>
     b.title.toLowerCase().includes(adminSearch.toLowerCase())
   );
 
   const totalCatalogValue = bikes.reduce((sum, b) => sum + Number(b.price || 0), 0);
+  const avgCatalogPrice = bikes.length ? Math.round(totalCatalogValue / bikes.length) : 0;
 
-  const openGalleryModal = (bike, index = 0) => {
-    setGalleryModal({ bike, index });
+  const openQuickView = (bike) => {
+    setQuickViewBike(bike);
+    setQuickViewPhotoIdx(0);
+    setInstallmentMonths(12);
   };
+
+  const disciplineCards = [
+    { key: "catMtb", icon: "⛰️", count: bikes.filter((b) => b.categoryKey === "catMtb").length },
+    { key: "catRoad", icon: "⚡", count: bikes.filter((b) => b.categoryKey === "catRoad").length },
+    { key: "catCity", icon: "🏙️", count: bikes.filter((b) => b.categoryKey === "catCity").length },
+    { key: "catEbike", icon: "🔋", count: bikes.filter((b) => b.categoryKey === "catEbike").length },
+    { key: "catBmx", icon: "🔥", count: bikes.filter((b) => b.categoryKey === "catBmx").length },
+    { key: "catKids", icon: "🎈", count: bikes.filter((b) => b.categoryKey === "catKids").length },
+  ];
 
   return (
     <div className="app">
-      {/* NAVBAR (Dark/Light mode olib tashlangan, och jigarrang uslubda) */}
+      {/* YUQORI E'LONLAR LENTASI */}
+      <div className="top-announcement">
+        <div className="container top-announcement__inner">
+          <span>{storeSettings.bannerText || t.topNoticeDefault}</span>
+          <span className="top-phone">📞 {storeSettings.showroomPhone}</span>
+        </div>
+      </div>
+
+      {/* GLASSMORPHIC NAVBAR */}
       <header className="navbar">
         <div className="container navbar__inner">
           <h1 className="logo" onClick={() => setActivePage("home")}>
@@ -1289,31 +1687,31 @@ export default function App() {
               className={`nav-link ${activePage === "home" ? "active" : ""}`}
               onClick={() => setActivePage("home")}
             >
-              1. {t.navHome}
+              {t.navHome}
             </button>
             <button
               className={`nav-link ${activePage === "catalog" ? "active" : ""}`}
               onClick={() => setActivePage("catalog")}
             >
-              2. {t.navCatalog}
+              {t.navCatalog}
             </button>
             <button
               className={`nav-link ${activePage === "about" ? "active" : ""}`}
               onClick={() => setActivePage("about")}
             >
-              3. {t.navAbout}
+              {t.navAbout}
             </button>
             <button
               className={`nav-link ${activePage === "contact" ? "active" : ""}`}
               onClick={() => setActivePage("contact")}
             >
-              4. {t.navContact}
+              {t.navContact}
             </button>
             <button
               className={`nav-link ${activePage === "admin" ? "active" : ""}`}
               onClick={() => setActivePage("admin")}
             >
-              5. 🔐 {t.navAdmin}
+              🔐 {t.navAdmin}
             </button>
           </nav>
 
@@ -1330,8 +1728,12 @@ export default function App() {
               ))}
             </div>
 
+            <button className="icon-pill-btn" onClick={() => setIsCompareOpen(true)} title={t.compare}>
+              ⚖️ <strong>{compareList.length}</strong>
+            </button>
+
             <button className="fav-badge" onClick={() => setIsFavOpen(true)}>
-              ❤️ {t.favorites}: <strong>{favorites.length}</strong>
+              ❤️ <strong>{favorites.length}</strong>
             </button>
 
             <button className="cart-badge" onClick={() => setIsCartOpen(true)}>
@@ -1366,42 +1768,118 @@ export default function App() {
         </div>
       )}
 
-      {/* FOTO-GALEREYA MODALI */}
-      {galleryModal && (
-        <div className="modal-backdrop" onClick={() => setGalleryModal(null)}>
-          <div className="gallery-modal" onClick={(e) => e.stopPropagation()}>
+      {/* BATAFSIL KO'RISH (QUICK VIEW) VA 0% MUDDATLI TO'LOV MODALI */}
+      {quickViewBike && (
+        <div className="modal-backdrop" onClick={() => setQuickViewBike(null)}>
+          <div className="quickview-modal" onClick={(e) => e.stopPropagation()}>
             <div className="video-modal__header">
-              <h3>🖼️ {galleryModal.bike.title}</h3>
-              <button className="close-btn" onClick={() => setGalleryModal(null)}>
+              <h3>
+                🚲 {quickViewBike.title} ({t[quickViewBike.categoryKey] || quickViewBike.categoryKey})
+              </h3>
+              <button className="close-btn" onClick={() => setQuickViewBike(null)}>
                 ✕
               </button>
             </div>
+
             {(() => {
               const photos =
-                galleryModal.bike.gallery && galleryModal.bike.gallery.length > 0
-                  ? galleryModal.bike.gallery
-                  : [galleryModal.bike.image];
+                quickViewBike.gallery && quickViewBike.gallery.length > 0
+                  ? quickViewBike.gallery
+                  : [quickViewBike.image];
+              const monthlyPay = Math.round(quickViewBike.price / installmentMonths);
+
               return (
-                <div className="gallery-modal__body">
-                  <img
-                    src={photos[galleryModal.index]}
-                    alt={galleryModal.bike.title}
-                    className="gallery-modal__main-img"
-                  />
-                  <div className="gallery-modal__thumbs">
-                    {photos.map((photoUrl, idx) => (
-                      <img
-                        key={idx}
-                        src={photoUrl}
-                        alt=""
-                        className={`gallery-thumb ${
-                          galleryModal.index === idx ? "active" : ""
-                        }`}
-                        onClick={() =>
-                          setGalleryModal({ ...galleryModal, index: idx })
-                        }
-                      />
-                    ))}
+                <div className="quickview-grid">
+                  <div>
+                    <img
+                      src={photos[quickViewPhotoIdx]}
+                      alt={quickViewBike.title}
+                      className="quickview-main-img"
+                    />
+                    <div className="gallery-modal__thumbs">
+                      {photos.map((url, idx) => (
+                        <img
+                          key={idx}
+                          src={url}
+                          alt=""
+                          className={`gallery-thumb ${
+                            quickViewPhotoIdx === idx ? "active" : ""
+                          }`}
+                          onClick={() => setQuickViewPhotoIdx(idx)}
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="quickview-info">
+                    <div className="quickview-badges">
+                      <span className="qv-tag">★ {quickViewBike.rating || "4.9"}</span>
+                      <span className="qv-tag">⚖ {quickViewBike.weight || "12.5 kg"}</span>
+                      <span className="qv-tag">🛡️ 24 oy kafolat</span>
+                    </div>
+
+                    <p className="quickview-specs">
+                      {getLocalized(quickViewBike.specs, lang)}
+                    </p>
+
+                    <div className="quickview-price-box">
+                      {quickViewBike.oldPrice && (
+                        <small>
+                          {Number(quickViewBike.oldPrice).toLocaleString("uz-UZ")} {t.currency}
+                        </small>
+                      )}
+                      <h2>
+                        {Number(quickViewBike.price).toLocaleString("uz-UZ")} {t.currency}
+                      </h2>
+                    </div>
+
+                    {/* 0% Muddatli to'lov kalkulyatori */}
+                    <div className="installment-box">
+                      <p className="installment-title">{t.installmentTitle}</p>
+                      <div className="installment-months">
+                        {[3, 6, 12, 24].map((m) => (
+                          <button
+                            key={m}
+                            type="button"
+                            className={`month-btn ${installmentMonths === m ? "active" : ""}`}
+                            onClick={() => setInstallmentMonths(m)}
+                          >
+                            {m} {t.monthsLabel}
+                          </button>
+                        ))}
+                      </div>
+                      <div className="installment-result">
+                        <strong>
+                          {monthlyPay.toLocaleString("uz-UZ")} {t.currency}
+                        </strong>{" "}
+                        <span>{t.perMonth}</span>
+                      </div>
+                    </div>
+
+                    <div className="quickview-actions">
+                      <button
+                        className="primary-btn"
+                        onClick={() => {
+                          handleAddToCart(quickViewBike);
+                          setQuickViewBike(null);
+                          setIsCartOpen(true);
+                        }}
+                      >
+                        🛒 {t.addToCart}
+                      </button>
+                      {quickViewBike.videoUrl && (
+                        <button
+                          className="admin-secondary-btn dark-border"
+                          onClick={() => {
+                            const target = quickViewBike;
+                            setQuickViewBike(null);
+                            setActiveVideoBike(target);
+                          }}
+                        >
+                          {t.videoReview}
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               );
@@ -1410,7 +1888,61 @@ export default function App() {
         </div>
       )}
 
-      {/* IZBRANNOE DRAWER */}
+      {/* ⚖️ TAQQOSLASH DRAWER */}
+      {isCompareOpen && (
+        <div className="cart-drawer-backdrop" onClick={() => setIsCompareOpen(false)}>
+          <div className="cart-drawer wide-drawer" onClick={(e) => e.stopPropagation()}>
+            <div className="cart-drawer__header">
+              <h3>
+                ⚖️ {t.compare} ({compareList.length}/3)
+              </h3>
+              <button className="close-btn" onClick={() => setIsCompareOpen(false)}>
+                ✕
+              </button>
+            </div>
+
+            {compareList.length === 0 ? (
+              <p className="empty-cart">{t.emptyCompare}</p>
+            ) : (
+              <>
+                <div className="compare-grid">
+                  {compareList.map((item) => (
+                    <div key={item.id} className="compare-card">
+                      <img src={item.image} alt={item.title} />
+                      <h4>{item.title}</h4>
+                      <p className="comp-cat">{t[item.categoryKey]}</p>
+                      <p className="comp-price">
+                        {Number(item.price).toLocaleString("uz-UZ")} {t.currency}
+                      </p>
+                      <p className="comp-meta">★ {item.rating} | ⚖ {item.weight || "12.5 kg"}</p>
+                      <p className="comp-spec">{getLocalized(item.specs, lang)}</p>
+                      <button
+                        className="mini-cart-btn"
+                        onClick={() => handleAddToCart(item)}
+                      >
+                        🛒 {t.addToCart}
+                      </button>
+                      <button
+                        className="comp-remove"
+                        onClick={() => handleToggleCompare(item)}
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <div className="cart-drawer__footer">
+                  <button className="clear-btn" onClick={() => setCompareList([])}>
+                    {t.clearCompare}
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* ❤️ IZBRANNOE DRAWER */}
       {isFavOpen && (
         <div className="cart-drawer-backdrop" onClick={() => setIsFavOpen(false)}>
           <div className="cart-drawer" onClick={(e) => e.stopPropagation()}>
@@ -1474,13 +2006,13 @@ export default function App() {
         </div>
       )}
 
-      {/* SAVAT DRAWER */}
+      {/* 🛒 SAVAT DRAWER */}
       {isCartOpen && (
         <div className="cart-drawer-backdrop" onClick={() => setIsCartOpen(false)}>
           <div className="cart-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="cart-drawer__header">
               <h3>
-                🛒 {t.savedCart} ({totalCount})
+                🛒 {t.cart} ({totalCount})
               </h3>
               <button className="close-btn" onClick={() => setIsCartOpen(false)}>
                 ✕
@@ -1556,77 +2088,272 @@ export default function App() {
         </div>
       )}
 
-      {/* 1-SAHIFA: BOSH SAHIFA */}
+      {/* ================= 1-SAHIFA: BOSH SAHIFA ================= */}
       {activePage === "home" && (
-        <main className="container">
-          <section className="hero">
-            <div className="hero__grid">
-              <div className="hero__content">
-                <span className="hero__tag">{t.heroTag}</span>
-                <h2>{t.heroTitle}</h2>
-                <p>{t.heroSub}</p>
-                <div className="hero__btns">
-                  <button className="primary-btn" onClick={() => setActivePage("catalog")}>
-                    {t.heroCatalogBtn}
-                  </button>
-                  <button className="secondary-btn" onClick={() => setActivePage("contact")}>
-                    {t.heroContactBtn}
-                  </button>
+        <main>
+          <div className="container">
+            {/* FLAGSHIP HERO */}
+            <section className="hero">
+              <div className="hero__grid">
+                <div className="hero__content">
+                  <span className="hero__tag">{t.heroTag}</span>
+                  <h2>{t.heroTitle}</h2>
+                  <p>{t.heroSub}</p>
+                  <div className="hero__btns">
+                    <button
+                      className="hero-primary-btn"
+                      onClick={() => setActivePage("catalog")}
+                    >
+                      {t.heroCatalogBtn}
+                    </button>
+                    <button
+                      className="secondary-btn"
+                      onClick={() =>
+                        calcSectionRef.current?.scrollIntoView({ behavior: "smooth" })
+                      }
+                    >
+                      📐 {t.heroCalcBtn}
+                    </button>
+                  </div>
+
+                  <div className="hero__metrics">
+                    <div>
+                      <strong>5,000+</strong>
+                      <span>{t.statClients}</span>
+                    </div>
+                    <div>
+                      <strong>15+</strong>
+                      <span>Top Brendlar</span>
+                    </div>
+                    <div>
+                      <strong>0%</strong>
+                      <span>Muddatli to'lov</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="hero__visual">
+                  <img
+                    src="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=950&q=85"
+                    alt="Flagship Bicycle"
+                    className="hero__img"
+                  />
+                  <div className="hero-float-card card-top">
+                    <span>⭐</span>
+                    <strong>{t.heroFloatRating}</strong>
+                  </div>
+                  <div className="hero-float-card card-bottom">
+                    <span>🛡️</span>
+                    <strong>{t.heroFloatWarranty}</strong>
+                  </div>
                 </div>
               </div>
-              <div className="hero__visual">
-                <img
-                  src="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=900&q=85"
-                  alt="Flagship Bicycle"
-                  className="hero__img"
-                />
+            </section>
+          </div>
+
+          {/* CHEKSIZ BRENDLAR LENTASI */}
+          <div className="brands-marquee">
+            <div className="brands-track">
+              {[...brandsList, ...brandsList].map((brand, i) => (
+                <span key={i} className="brand-item">
+                  ✦ {brand}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="container">
+            {/* YO'NALISHLAR (KATEGORIYALAR) KARTALARI */}
+            <section className="section">
+              <div className="section__header">
+                <h2>{t.catSectionTitle}</h2>
+                <p>{t.catSectionSub}</p>
               </div>
-            </div>
-          </section>
+              <div className="disciplines-grid">
+                {disciplineCards.map((d) => (
+                  <div
+                    key={d.key}
+                    className="discipline-card"
+                    onClick={() => {
+                      setSelectedCategoryKey(d.key);
+                      setActivePage("catalog");
+                    }}
+                  >
+                    <span className="discipline-icon">{d.icon}</span>
+                    <h4>{t[d.key]}</h4>
+                    <p>{d.count} ta model →</p>
+                  </div>
+                ))}
+              </div>
+            </section>
 
-          <section className="section">
-            <div className="section__header">
-              <h2>{t.popularTitle}</h2>
-              <p>{t.popularSub}</p>
-            </div>
-            <div className="bikes-grid">
-              {bikes.slice(0, 6).map((bike) => (
-                <BikeCard
-                  key={bike.id}
-                  bike={bike}
-                  lang={lang}
-                  t={t}
-                  isSaved={cartItems.some((item) => item.id === bike.id)}
-                  isFavorite={favorites.some((item) => item.id === bike.id)}
-                  onToggleFavorite={handleToggleFavorite}
-                  onAddToCart={handleAddToCart}
-                  onWatchVideo={setActiveVideoBike}
-                  onOpenGallery={openGalleryModal}
-                />
-              ))}
-            </div>
-          </section>
+            {/* FLAGMAN VA OMMABOP MODELLAR */}
+            <section className="section">
+              <div className="section__header section__header--row">
+                <div>
+                  <h2>{t.popularTitle}</h2>
+                  <p>{t.popularSub}</p>
+                </div>
+                <button
+                  className="primary-btn"
+                  onClick={() => setActivePage("catalog")}
+                >
+                  {t.viewAllCatalogBtn}
+                </button>
+              </div>
 
-          <section className="section">
-            <div className="section__header">
-              <h2>{t.whyTitle}</h2>
-              <p>{t.whySub}</p>
-            </div>
-            <div className="features-grid">
-              {featuresData.map((item) => (
-                <FeatureCard
-                  key={item.id}
-                  icon={item.icon}
-                  title={getLocalized(item.title, lang)}
-                  description={getLocalized(item.description, lang)}
-                />
-              ))}
-            </div>
-          </section>
+              <div className="bikes-grid">
+                {bikes.slice(0, 6).map((bike) => (
+                  <BikeCard
+                    key={bike.id}
+                    bike={bike}
+                    lang={lang}
+                    t={t}
+                    isSaved={cartItems.some((item) => item.id === bike.id)}
+                    isFavorite={favorites.some((item) => item.id === bike.id)}
+                    isCompared={compareList.some((item) => item.id === bike.id)}
+                    onToggleFavorite={handleToggleFavorite}
+                    onToggleCompare={handleToggleCompare}
+                    onAddToCart={handleAddToCart}
+                    onWatchVideo={setActiveVideoBike}
+                    onOpenQuickView={openQuickView}
+                  />
+                ))}
+              </div>
+            </section>
+
+            {/* AQLLI RAMA VA O'LCHAM KALKULYATORI */}
+            <section className="section" ref={calcSectionRef}>
+              <div className="calculator-banner">
+                <div className="calc-left">
+                  <h2>{t.calcTitle}</h2>
+                  <p>{t.calcSub}</p>
+
+                  <div className="calc-controls">
+                    <div className="calc-slider-group">
+                      <label>
+                        {t.calcHeightLabel} <strong>{riderHeight} sm</strong>
+                      </label>
+                      <input
+                        type="range"
+                        min="140"
+                        max="205"
+                        value={riderHeight}
+                        onChange={(e) => setRiderHeight(Number(e.target.value))}
+                      />
+                    </div>
+
+                    <div className="calc-style-group">
+                      <label>{t.calcStyleLabel}</label>
+                      <div className="calc-pills">
+                        {["catMtb", "catRoad", "catCity", "catEbike"].map((k) => (
+                          <button
+                            key={k}
+                            type="button"
+                            className={`pill-btn ${riderStyleKey === k ? "active" : ""}`}
+                            onClick={() => setRiderStyleKey(k)}
+                          >
+                            {t[k]}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="calc-right">
+                  <div className="calc-result-card">
+                    <span>{t.calcResultFrame}</span>
+                    <h3>{sizeRec.frame}</h3>
+                    <p>
+                      {t.calcResultWheel} <strong>{sizeRec.wheel}</strong>
+                    </p>
+                    <button
+                      className="primary-btn"
+                      style={{ width: "100%", marginTop: "14px" }}
+                      onClick={() => {
+                        setSelectedCategoryKey(riderStyleKey);
+                        setActivePage("catalog");
+                      }}
+                    >
+                      {t.calcShowBikesBtn}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* NEGA AYNAN BICYCLES (6 TA AFZALLIK) */}
+            <section className="section">
+              <div className="section__header">
+                <h2>{t.whyTitle}</h2>
+                <p>{t.whySub}</p>
+              </div>
+              <div className="features-grid">
+                {featuresData.map((item) => (
+                  <div key={item.id} className="feature-card">
+                    <div className="feature-card__icon">{item.icon}</div>
+                    <h3 className="feature-card__title">
+                      {getLocalized(item.title, lang)}
+                    </h3>
+                    <p className="feature-card__desc">
+                      {getLocalized(item.description, lang)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* MIJOZLAR SHARHLARI */}
+            <section className="section">
+              <div className="section__header">
+                <h2>{t.reviewsTitle}</h2>
+                <p>{t.reviewsSub}</p>
+              </div>
+              <div className="reviews-grid">
+                {reviewsData.map((r) => (
+                  <div key={r.id} className="review-card">
+                    <div className="review-stars">{r.rating}</div>
+                    <p className="review-text">“{getLocalized(r.text, lang)}”</p>
+                    <div className="review-author">
+                      <strong>{r.name}</strong>
+                      <span>🚲 {r.bike}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* FAQ ACCORDION */}
+            <section className="section">
+              <div className="section__header">
+                <h2>{t.faqTitle}</h2>
+                <p>{t.faqSub}</p>
+              </div>
+              <div className="faq-list">
+                {faqData.map((f) => {
+                  const isOpen = openFaqId === f.id;
+                  return (
+                    <div
+                      key={f.id}
+                      className={`faq-item ${isOpen ? "open" : ""}`}
+                      onClick={() => setOpenFaqId(isOpen ? null : f.id)}
+                    >
+                      <div className="faq-question">
+                        <h4>{getLocalized(f.q, lang)}</h4>
+                        <span>{isOpen ? "−" : "+"}</span>
+                      </div>
+                      {isOpen && <p className="faq-answer">{getLocalized(f.a, lang)}</p>}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          </div>
         </main>
       )}
 
-      {/* 2-SAHIFA: KATALOG & VIDEOLAR */}
+      {/* ================= 2-SAHIFA: KATALOG & VIDEOLAR ================= */}
       {activePage === "catalog" && (
         <main className="container">
           <section className="section">
@@ -1637,7 +2364,7 @@ export default function App() {
               <p>{t.catalogSub}</p>
             </div>
 
-            <div className="catalog-controls">
+            <div className="catalog-toolbar">
               <input
                 type="text"
                 className="search-input"
@@ -1645,17 +2372,43 @@ export default function App() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
-              <div className="filter-pills">
-                {categoryKeys.map((key) => (
-                  <button
-                    key={key}
-                    className={`pill-btn ${selectedCategoryKey === key ? "active" : ""}`}
-                    onClick={() => setSelectedCategoryKey(key)}
-                  >
-                    {t[key]}
-                  </button>
-                ))}
-              </div>
+
+              <select
+                className="sort-select"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+              >
+                <option value="default">{t.sortDefault}</option>
+                <option value="priceAsc">{t.sortPriceAsc}</option>
+                <option value="priceDesc">{t.sortPriceDesc}</option>
+                <option value="rating">{t.sortRating}</option>
+              </select>
+
+              <button
+                className={`toggle-chip ${onlyNew ? "active" : ""}`}
+                onClick={() => setOnlyNew((p) => !p)}
+              >
+                {t.filterNewOnly}
+              </button>
+
+              <button
+                className={`toggle-chip ${onlyDiscount ? "active" : ""}`}
+                onClick={() => setOnlyDiscount((p) => !p)}
+              >
+                {t.filterDiscountOnly}
+              </button>
+            </div>
+
+            <div className="filter-pills" style={{ marginBottom: "24px" }}>
+              {categoryKeys.map((key) => (
+                <button
+                  key={key}
+                  className={`pill-btn ${selectedCategoryKey === key ? "active" : ""}`}
+                  onClick={() => setSelectedCategoryKey(key)}
+                >
+                  {t[key]}
+                </button>
+              ))}
             </div>
 
             <div className="bikes-grid">
@@ -1667,10 +2420,12 @@ export default function App() {
                   t={t}
                   isSaved={cartItems.some((item) => item.id === bike.id)}
                   isFavorite={favorites.some((item) => item.id === bike.id)}
+                  isCompared={compareList.some((item) => item.id === bike.id)}
                   onToggleFavorite={handleToggleFavorite}
+                  onToggleCompare={handleToggleCompare}
                   onAddToCart={handleAddToCart}
                   onWatchVideo={setActiveVideoBike}
-                  onOpenGallery={openGalleryModal}
+                  onOpenQuickView={openQuickView}
                 />
               ))}
             </div>
@@ -1726,7 +2481,7 @@ export default function App() {
         </main>
       )}
 
-      {/* 3-SAHIFA: BIZ HAQIMIZDA */}
+      {/* ================= 3-SAHIFA: BIZ HAQIMIZDA ================= */}
       {activePage === "about" && (
         <main className="container">
           <section className="section">
@@ -1756,7 +2511,7 @@ export default function App() {
         </main>
       )}
 
-      {/* 4-SAHIFA: ALOQA */}
+      {/* ================= 4-SAHIFA: ALOQA ================= */}
       {activePage === "contact" && (
         <main className="container">
           <section className="section">
@@ -1769,7 +2524,7 @@ export default function App() {
                     <strong>{t.addressLabel}</strong> {t.addressVal}
                   </p>
                   <p>
-                    <strong>{t.phoneLabel}</strong> +998 (90) 123-45-67
+                    <strong>{t.phoneLabel}</strong> {storeSettings.showroomPhone}
                   </p>
                   <p>
                     <strong>{t.hoursLabel}</strong> {t.hoursVal}
@@ -1817,14 +2572,14 @@ export default function App() {
         </main>
       )}
 
-      {/* 5-SAHIFA: YANGILANGAN OCH JIGARRANG ADMIN PANEL */}
+      {/* ================= 5-SAHIFA: ENTERPRISE ADMIN PANEL ================= */}
       {activePage === "admin" && (
         <main className="container">
           {!isLoggedIn ? (
             <div className="admin-login-wrapper">
               <form className="admin-login-card" onSubmit={handleAdminLogin}>
-                <div className="admin-login-icon">🔐</div>
-                <span className="admin-login-pill">BICYCLES ADMIN</span>
+                <div className="admin-login-icon">👑</div>
+                <span className="admin-login-pill">ENTERPRISE CONTROL CENTER</span>
                 <h2>{t.adminLoginTitle}</h2>
                 <p className="admin-login-sub">{t.adminLoginSub}</p>
 
@@ -1868,10 +2623,10 @@ export default function App() {
             </div>
           ) : (
             <div className="admin-dashboard">
-              {/* Yuqori sarlavha va Chiqish */}
+              {/* Enterprise Header */}
               <div className="admin-topbar">
                 <div>
-                  <span className="admin-topbar__badge">✦ ADMIN DASHBOARD</span>
+                  <span className="admin-topbar__badge">✦ BICYCLES ENTERPRISE OS</span>
                   <h2>{t.adminPanelTitle}</h2>
                   <p>{t.adminSubtitle}</p>
                 </div>
@@ -1897,27 +2652,13 @@ export default function App() {
                 </div>
               </div>
 
-              {/* 4 ta chiroyli statistika kartasi */}
+              {/* 4 TA KPI STATISTIKA KARTASI */}
               <div className="admin-kpi-grid">
                 <div className="admin-kpi-card">
                   <span className="kpi-icon">🚲</span>
                   <div>
                     <p>{t.statTotalBikes}</p>
                     <h3>{bikes.length} ta</h3>
-                  </div>
-                </div>
-                <div className="admin-kpi-card">
-                  <span className="kpi-icon">✨</span>
-                  <div>
-                    <p>{t.statNewBikes}</p>
-                    <h3>{bikes.filter((b) => b.isNew).length} ta</h3>
-                  </div>
-                </div>
-                <div className="admin-kpi-card">
-                  <span className="kpi-icon">🔥</span>
-                  <div>
-                    <p>{t.statHitBikes}</p>
-                    <h3>{bikes.filter((b) => b.isHit).length} ta</h3>
                   </div>
                 </div>
                 <div className="admin-kpi-card">
@@ -1929,205 +2670,451 @@ export default function App() {
                     </h3>
                   </div>
                 </div>
+                <div className="admin-kpi-card">
+                  <span className="kpi-icon">📈</span>
+                  <div>
+                    <p>{t.statAvgPrice}</p>
+                    <h3>
+                      {avgCatalogPrice.toLocaleString("uz-UZ")} {t.currency}
+                    </h3>
+                  </div>
+                </div>
+                <div className="admin-kpi-card">
+                  <span className="kpi-icon">📦</span>
+                  <div>
+                    <p>{t.statOrdersCount}</p>
+                    <h3>{ordersHistory.length} ta</h3>
+                  </div>
+                </div>
               </div>
 
-              {/* Qo'shish va Tahrirlash Formasi */}
-              <div className="admin-form-card" ref={adminFormRef}>
-                <div className="admin-form-card__head">
-                  <h3>{editingBikeId ? t.formEditTitle : t.formAddTitle}</h3>
-                  {editingBikeId && (
-                    <button
-                      type="button"
-                      className="admin-cancel-btn"
-                      onClick={resetAdminForm}
-                    >
-                      ✕ {t.cancelEditBtn}
-                    </button>
-                  )}
-                </div>
+              {/* ADMIN ICHKI NAVIGATSIYA TABLARI */}
+              <div className="admin-tabs">
+                <button
+                  className={`admin-tab-btn ${adminTab === "analytics" ? "active" : ""}`}
+                  onClick={() => setAdminTab("analytics")}
+                >
+                  {t.adminTabAnalytics}
+                </button>
+                <button
+                  className={`admin-tab-btn ${adminTab === "products" ? "active" : ""}`}
+                  onClick={() => setAdminTab("products")}
+                >
+                  {t.adminTabProducts} ({bikes.length})
+                </button>
+                <button
+                  className={`admin-tab-btn ${adminTab === "orders" ? "active" : ""}`}
+                  onClick={() => setAdminTab("orders")}
+                >
+                  {t.adminTabOrders} ({ordersHistory.length})
+                </button>
+                <button
+                  className={`admin-tab-btn ${adminTab === "settings" ? "active" : ""}`}
+                  onClick={() => setAdminTab("settings")}
+                >
+                  {t.adminTabSettings}
+                </button>
+              </div>
 
-                <form onSubmit={handleSaveBike}>
-                  <div className="admin-form-grid">
-                    <div className="form-group">
-                      <label>{t.bikeNameLabel}</label>
+              {/* TAB 1: ANALITIKA VA GRAFIKLAR */}
+              {adminTab === "analytics" && (
+                <div className="admin-analytics-grid">
+                  <div className="admin-card-box">
+                    <h3>📊 {t.catDistributionTitle}</h3>
+                    <div className="chart-bars">
+                      {["catMtb", "catRoad", "catCity", "catEbike", "catBmx", "catKids"].map(
+                        (catKey) => {
+                          const count = bikes.filter((b) => b.categoryKey === catKey).length;
+                          const pct = bikes.length ? Math.round((count / bikes.length) * 100) : 0;
+                          return (
+                            <div key={catKey} className="chart-row">
+                              <div className="chart-label">
+                                <span>{t[catKey]}</span>
+                                <strong>
+                                  {count} ta ({pct}%)
+                                </strong>
+                              </div>
+                              <div className="chart-track">
+                                <div
+                                  className="chart-fill"
+                                  style={{ width: `${Math.max(pct, 6)}%` }}
+                                ></div>
+                              </div>
+                            </div>
+                          );
+                        }
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="admin-card-box">
+                    <h3>⚡ {t.recentOrdersTitle}</h3>
+                    {ordersHistory.length === 0 ? (
+                      <p className="empty-admin-note">{t.noOrdersYet}</p>
+                    ) : (
+                      <div className="mini-orders-list">
+                        {ordersHistory.slice(0, 5).map((ord) => (
+                          <div key={ord.id} className="mini-order-item">
+                            <div>
+                              <strong>{ord.customer}</strong> ({ord.phone})
+                              <p>{ord.items}</p>
+                            </div>
+                            <span className="order-badge">{ord.status}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 2: MAHSULOTLAR BOSHQARUVI (QO'SHISH + TAHRIRLASH + JADVAL) */}
+              {adminTab === "products" && (
+                <>
+                  <div className="admin-form-card" ref={adminFormRef}>
+                    <div className="admin-form-card__head">
+                      <h3>{editingBikeId ? t.formEditTitle : t.formAddTitle}</h3>
+                      {editingBikeId && (
+                        <button
+                          type="button"
+                          className="admin-cancel-btn"
+                          onClick={resetAdminForm}
+                        >
+                          ✕ {t.cancelEditBtn}
+                        </button>
+                      )}
+                    </div>
+
+                    <form onSubmit={handleSaveBike}>
+                      <div className="admin-form-grid">
+                        <div className="form-group">
+                          <label>{t.bikeNameLabel}</label>
+                          <input
+                            type="text"
+                            placeholder={t.bikeNamePlaceholder}
+                            value={newTitle}
+                            onChange={(e) => setNewTitle(e.target.value)}
+                            required
+                          />
+                        </div>
+
+                        <div className="form-group">
+                          <label>{t.categoryLabel}</label>
+                          <select
+                            value={newCategoryKey}
+                            onChange={(e) => setNewCategoryKey(e.target.value)}
+                          >
+                            <option value="catMtb">{t.catMtb}</option>
+                            <option value="catCity">{t.catCity}</option>
+                            <option value="catRoad">{t.catRoad}</option>
+                            <option value="catEbike">{t.catEbike}</option>
+                            <option value="catBmx">{t.catBmx}</option>
+                            <option value="catKids">{t.catKids}</option>
+                          </select>
+                        </div>
+
+                        <div className="form-group">
+                          <label>{t.priceLabel}</label>
+                          <input
+                            type="number"
+                            placeholder="7500000"
+                            value={newPrice}
+                            onChange={(e) => setNewPrice(e.target.value)}
+                            required
+                          />
+                        </div>
+
+                        <div className="form-group">
+                          <label>{t.oldPriceLabel}</label>
+                          <input
+                            type="number"
+                            placeholder="8200000"
+                            value={newOldPrice}
+                            onChange={(e) => setNewOldPrice(e.target.value)}
+                          />
+                        </div>
+
+                        <div className="form-group">
+                          <label>{t.ratingLabel}</label>
+                          <input
+                            type="text"
+                            placeholder="5.0"
+                            value={newRating}
+                            onChange={(e) => setNewRating(e.target.value)}
+                          />
+                        </div>
+
+                        <div className="form-group">
+                          <label>{t.weightLabel}</label>
+                          <input
+                            type="text"
+                            placeholder="12.5 kg"
+                            value={newWeight}
+                            onChange={(e) => setNewWeight(e.target.value)}
+                          />
+                        </div>
+
+                        <div className="form-group">
+                          <label>{t.imgLabel}</label>
+                          <input
+                            type="url"
+                            placeholder="https://..."
+                            value={newImage}
+                            onChange={(e) => setNewImage(e.target.value)}
+                          />
+                        </div>
+
+                        <div className="form-group">
+                          <label>{t.videoLabel}</label>
+                          <input
+                            type="url"
+                            placeholder="https://www.youtube.com/embed/..."
+                            value={newVideoUrl}
+                            onChange={(e) => setNewVideoUrl(e.target.value)}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="form-group">
+                        <label>{t.specsLabel}</label>
+                        <input
+                          type="text"
+                          placeholder="29 dyuym, Shimano Deore 1x10"
+                          value={newSpecs}
+                          onChange={(e) => setNewSpecs(e.target.value)}
+                        />
+                      </div>
+
+                      <div className="admin-checkbox-row">
+                        <label className="admin-checkbox">
+                          <input
+                            type="checkbox"
+                            checked={markNew}
+                            onChange={(e) => setMarkNew(e.target.checked)}
+                          />
+                          <span>{t.markNewLabel}</span>
+                        </label>
+                        <label className="admin-checkbox">
+                          <input
+                            type="checkbox"
+                            checked={markHit}
+                            onChange={(e) => setMarkHit(e.target.checked)}
+                          />
+                          <span>{t.markHitLabel}</span>
+                        </label>
+                      </div>
+
+                      <button type="submit" className="admin-submit-btn">
+                        {editingBikeId ? t.updateBikeBtn : t.saveBikeBtn}
+                      </button>
+                    </form>
+                  </div>
+
+                  <div className="admin-inventory-card">
+                    <div className="admin-inventory-head">
+                      <h3>
+                        {t.allBikesList} ({adminFilteredBikes.length})
+                      </h3>
                       <input
                         type="text"
-                        placeholder={t.bikeNamePlaceholder}
-                        value={newTitle}
-                        onChange={(e) => setNewTitle(e.target.value)}
-                        required
+                        className="admin-search-input"
+                        placeholder={t.adminSearchPlaceholder}
+                        value={adminSearch}
+                        onChange={(e) => setAdminSearch(e.target.value)}
                       />
                     </div>
 
-                    <div className="form-group">
-                      <label>{t.categoryLabel}</label>
-                      <select
-                        value={newCategoryKey}
-                        onChange={(e) => setNewCategoryKey(e.target.value)}
-                      >
-                        <option value="catMtb">{t.catMtb}</option>
-                        <option value="catCity">{t.catCity}</option>
-                        <option value="catRoad">{t.catRoad}</option>
-                        <option value="catEbike">{t.catEbike}</option>
-                        <option value="catBmx">{t.catBmx}</option>
-                        <option value="catKids">{t.catKids}</option>
-                      </select>
-                    </div>
-
-                    <div className="form-group">
-                      <label>{t.priceLabel}</label>
-                      <input
-                        type="number"
-                        placeholder={t.pricePlaceholder}
-                        value={newPrice}
-                        onChange={(e) => setNewPrice(e.target.value)}
-                        required
-                      />
-                    </div>
-
-                    <div className="form-group">
-                      <label>{t.oldPriceLabel}</label>
-                      <input
-                        type="number"
-                        placeholder={t.oldPricePlaceholder}
-                        value={newOldPrice}
-                        onChange={(e) => setNewOldPrice(e.target.value)}
-                      />
-                    </div>
-
-                    <div className="form-group">
-                      <label>{t.imgLabel}</label>
-                      <input
-                        type="url"
-                        placeholder="https://..."
-                        value={newImage}
-                        onChange={(e) => setNewImage(e.target.value)}
-                      />
-                    </div>
-
-                    <div className="form-group">
-                      <label>{t.videoLabel}</label>
-                      <input
-                        type="url"
-                        placeholder="https://www.youtube.com/embed/..."
-                        value={newVideoUrl}
-                        onChange={(e) => setNewVideoUrl(e.target.value)}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="form-group">
-                    <label>{t.specsLabel}</label>
-                    <input
-                      type="text"
-                      placeholder={t.specsPlaceholder}
-                      value={newSpecs}
-                      onChange={(e) => setNewSpecs(e.target.value)}
-                    />
-                  </div>
-
-                  <div className="admin-checkbox-row">
-                    <label className="admin-checkbox">
-                      <input
-                        type="checkbox"
-                        checked={markNew}
-                        onChange={(e) => setMarkNew(e.target.checked)}
-                      />
-                      <span>{t.markNewLabel}</span>
-                    </label>
-                    <label className="admin-checkbox">
-                      <input
-                        type="checkbox"
-                        checked={markHit}
-                        onChange={(e) => setMarkHit(e.target.checked)}
-                      />
-                      <span>{t.markHitLabel}</span>
-                    </label>
-                  </div>
-
-                  <button type="submit" className="admin-submit-btn">
-                    {editingBikeId ? t.updateBikeBtn : t.saveBikeBtn}
-                  </button>
-                </form>
-              </div>
-
-              {/* Mavjud mahsulotlar jadvali / kartalari */}
-              <div className="admin-inventory-card">
-                <div className="admin-inventory-head">
-                  <h3>
-                    {t.allBikesList} ({adminFilteredBikes.length})
-                  </h3>
-                  <input
-                    type="text"
-                    className="admin-search-input"
-                    placeholder={t.adminSearchPlaceholder}
-                    value={adminSearch}
-                    onChange={(e) => setAdminSearch(e.target.value)}
-                  />
-                </div>
-
-                <div className="admin-products-list">
-                  {adminFilteredBikes.map((b) => (
-                    <div key={b.id} className="admin-product-row">
-                      <div className="admin-product-left">
-                        <img
-                          src={b.image}
-                          alt={b.title}
-                          className="admin-product-thumb"
-                          onError={(e) => {
-                            e.target.src = "https://via.placeholder.com/80?text=Bike";
-                          }}
-                        />
-                        <div>
-                          <div className="admin-product-title-row">
-                            <strong>{b.title}</strong>
-                            {b.isNew && <span className="mini-tag tag-new">{t.badgeNew}</span>}
-                            {b.isHit && <span className="mini-tag tag-hit">{t.badgeHit}</span>}
+                    <div className="admin-products-list">
+                      {adminFilteredBikes.map((b) => (
+                        <div key={b.id} className="admin-product-row">
+                          <div className="admin-product-left">
+                            <img
+                              src={b.image}
+                              alt={b.title}
+                              className="admin-product-thumb"
+                              onError={(e) => {
+                                e.target.src = "https://via.placeholder.com/80?text=Bike";
+                              }}
+                            />
+                            <div>
+                              <div className="admin-product-title-row">
+                                <strong>{b.title}</strong>
+                                <button
+                                  type="button"
+                                  className={`quick-toggle-tag ${b.isNew ? "on" : "off"}`}
+                                  onClick={() =>
+                                    setBikes((prev) =>
+                                      prev.map((x) =>
+                                        x.id === b.id ? { ...x, isNew: !x.isNew } : x
+                                      )
+                                    )
+                                  }
+                                >
+                                  {t.badgeNew}
+                                </button>
+                                <button
+                                  type="button"
+                                  className={`quick-toggle-tag ${b.isHit ? "on-hit" : "off"}`}
+                                  onClick={() =>
+                                    setBikes((prev) =>
+                                      prev.map((x) =>
+                                        x.id === b.id ? { ...x, isHit: !x.isHit } : x
+                                      )
+                                    )
+                                  }
+                                >
+                                  {t.badgeHit}
+                                </button>
+                              </div>
+                              <span className="admin-product-cat">
+                                {t[b.categoryKey] || b.categoryKey} • ★ {b.rating}
+                              </span>
+                            </div>
                           </div>
-                          <span className="admin-product-cat">
-                            {t[b.categoryKey] || b.categoryKey}
-                          </span>
-                        </div>
-                      </div>
 
-                      <div className="admin-product-right">
-                        <div className="admin-product-price">
-                          <strong>
-                            {Number(b.price).toLocaleString("uz-UZ")} {t.currency}
-                          </strong>
-                          {b.oldPrice && (
-                            <small>
-                              {Number(b.oldPrice).toLocaleString("uz-UZ")} {t.currency}
-                            </small>
-                          )}
+                          <div className="admin-product-right">
+                            <div className="admin-product-price">
+                              <strong>
+                                {Number(b.price).toLocaleString("uz-UZ")} {t.currency}
+                              </strong>
+                              {b.oldPrice && (
+                                <small>
+                                  {Number(b.oldPrice).toLocaleString("uz-UZ")} {t.currency}
+                                </small>
+                              )}
+                            </div>
+                            <div className="admin-row-btns">
+                              <button
+                                type="button"
+                                className="admin-edit-btn"
+                                onClick={() => handleDuplicateBike(b)}
+                                title="Nusxalash"
+                              >
+                                📋
+                              </button>
+                              <button
+                                type="button"
+                                className="admin-edit-btn"
+                                onClick={() => handleStartEditBike(b)}
+                                title="Tahrirlash"
+                              >
+                                ✏️
+                              </button>
+                              <button
+                                type="button"
+                                className="admin-del-btn"
+                                onClick={() => {
+                                  setBikes((prev) => prev.filter((x) => x.id !== b.id));
+                                  if (editingBikeId === b.id) resetAdminForm();
+                                  showToast(t.toastDeleted);
+                                }}
+                                title="O'chirish"
+                              >
+                                🗑️
+                              </button>
+                            </div>
+                          </div>
                         </div>
-                        <div className="admin-row-btns">
-                          <button
-                            type="button"
-                            className="admin-edit-btn"
-                            onClick={() => handleStartEditBike(b)}
-                            title="Tahrirlash"
-                          >
-                            ✏️
-                          </button>
-                          <button
-                            type="button"
-                            className="admin-del-btn"
-                            onClick={() => {
-                              setBikes((prev) => prev.filter((x) => x.id !== b.id));
-                              if (editingBikeId === b.id) resetAdminForm();
-                              showToast(t.toastDeleted);
-                            }}
-                            title="O'chirish"
-                          >
-                            🗑️
-                          </button>
-                        </div>
-                      </div>
+                      ))}
                     </div>
-                  ))}
+                  </div>
+                </>
+              )}
+
+              {/* TAB 3: BUYURTMALAR CRM */}
+              {adminTab === "orders" && (
+                <div className="admin-card-box">
+                  <h3>📦 {t.adminTabOrders}</h3>
+                  {ordersHistory.length === 0 ? (
+                    <p className="empty-admin-note">{t.noOrdersYet}</p>
+                  ) : (
+                    <div className="admin-products-list" style={{ marginTop: "16px" }}>
+                      {ordersHistory.map((ord) => (
+                        <div key={ord.id} className="admin-product-row">
+                          <div>
+                            <strong>
+                              👤 {ord.customer} — 📞 {ord.phone}
+                            </strong>
+                            <p style={{ fontSize: "13px", margin: "4px 0" }}>
+                              🛒 {ord.items}
+                            </p>
+                            <small style={{ color: "var(--text-muted)" }}>
+                              🕒 {ord.date} • 💰 {Number(ord.total).toLocaleString("uz-UZ")}{" "}
+                              {t.currency}
+                            </small>
+                          </div>
+
+                          <div className="admin-row-btns">
+                            <select
+                              className="status-select"
+                              value={ord.status}
+                              onChange={(e) =>
+                                setOrdersHistory((prev) =>
+                                  prev.map((o) =>
+                                    o.id === ord.id ? { ...o, status: e.target.value } : o
+                                  )
+                                )
+                              }
+                            >
+                              <option value="Yangi">🟡 Yangi</option>
+                              <option value="Yo'lda">🔵 Yo'lda</option>
+                              <option value="Yetkazildi">🟢 Yetkazildi</option>
+                            </select>
+                            <button
+                              type="button"
+                              className="admin-del-btn"
+                              onClick={() =>
+                                setOrdersHistory((prev) => prev.filter((o) => o.id !== ord.id))
+                              }
+                            >
+                              🗑️
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              </div>
+              )}
+
+              {/* TAB 4: DO'KON SOZLAMALARI */}
+              {adminTab === "settings" && (
+                <div className="admin-card-box">
+                  <h3>{t.settingsTitle}</h3>
+                  <form
+                    style={{ marginTop: "16px" }}
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      setStoreSettings({
+                        bannerText: tempBanner,
+                        showroomPhone: tempPhone,
+                      });
+                      showToast(t.toastSettingsSaved);
+                    }}
+                  >
+                    <div className="form-group">
+                      <label>{t.settingsBannerLabel}</label>
+                      <input
+                        type="text"
+                        placeholder={t.topNoticeDefault}
+                        value={tempBanner}
+                        onChange={(e) => setTempBanner(e.target.value)}
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>{t.settingsPhoneLabel}</label>
+                      <input
+                        type="text"
+                        value={tempPhone}
+                        onChange={(e) => setTempPhone(e.target.value)}
+                      />
+                    </div>
+                    <button type="submit" className="admin-submit-btn">
+                      {t.saveSettingsBtn}
+                    </button>
+                  </form>
+                </div>
+              )}
             </div>
           )}
         </main>
@@ -2136,12 +3123,16 @@ export default function App() {
       {/* FOOTER */}
       <footer className="footer">
         <div className="container footer__inner">
-          <p>{t.footerRights}</p>
+          <div>
+            <h3 className="logo">🚲 BICYCLES</h3>
+            <p style={{ marginTop: "6px" }}>{t.footerRights}</p>
+          </div>
           <div className="footer__links">
             <span onClick={() => setActivePage("home")}>{t.navHome}</span>
             <span onClick={() => setActivePage("catalog")}>{t.navCatalog}</span>
             <span onClick={() => setActivePage("about")}>{t.navAbout}</span>
             <span onClick={() => setActivePage("contact")}>{t.navContact}</span>
+            <span onClick={() => setActivePage("admin")}>{t.navAdmin}</span>
           </div>
         </div>
       </footer>
