@@ -51,7 +51,7 @@ const translations = {
     calcShowBikesBtn: "Mos velosipedlarni ko'rish →",
     popularTitle: "Flagman va Ommabop Modellar",
     popularSub: "Eng yuqori reytingli velosipedlar — ko'p rasmli galereya va video sharh bilan",
-    viewAllCatalogBtn: "Barcha 15+ modellarni ko'rish →",
+    viewAllCatalogBtn: "Barcha modellarni ko'rish →",
     whyTitle: "Nega aynan BICYCLES Flagship?",
     whySub: "Har bir xaridor uchun premium darajadagi xizmat va kafolatlar",
     reviewsTitle: "Mijozlarimizning Haqiqiy Fikrlari",
@@ -88,9 +88,6 @@ const translations = {
     installmentTitle: "💳 0% Muddatli To'lov Kalkulyatori",
     monthsLabel: "oy",
     perMonth: "/ oyiga",
-    aboutTitle: "🚲 BICYCLES Flagship Markazi Haqida",
-    aboutDesc:
-      "BICYCLES — O'zbekistondagi birinchi premium velosipedlar showroomi. Biz 2020-yildan beri Trek, Specialized, Cannondale, Giant, Scott, Bianchi va Pinarello brendlarining rasmiy hamkori sifatida original velosipedlar va professional servis xizmatini taqdim etamiz.",
     statClients: "Mamnun mijozlar",
     statWarranty: "Rasmiy kafolat",
     statDelivery: "Tezkor yetkazib berish",
@@ -106,7 +103,6 @@ const translations = {
     msgLabel: "Xabar matni",
     msgPlaceholder: "Qaysi velosiped bo'yicha ma'lumot kerak?",
     sendMsgBtn: "Xabarni Telegramga yuborish",
-    // Enterprise Admin translations
     adminLoginTitle: "Enterprise Boshqaruv Markazi",
     adminLoginSub: "Katalog, narxlar, buyurtmalar CRM va do'kon sozlamalarini boshqarish",
     loginLabel: "Admin Login",
@@ -212,7 +208,7 @@ const translations = {
     calcShowBikesBtn: "Показать подходящие модели →",
     popularTitle: "Флагманские и Популярные Модели",
     popularSub: "Велосипеды с высшим рейтингом — с фотогалереей и видеообзором",
-    viewAllCatalogBtn: "Смотреть все 15+ моделей →",
+    viewAllCatalogBtn: "Смотреть все модели →",
     whyTitle: "Почему выбирают BICYCLES Flagship?",
     whySub: "Премиальный сервис и гарантии для каждого райдера",
     reviewsTitle: "Отзывы Наших Клиентов",
@@ -249,9 +245,6 @@ const translations = {
     installmentTitle: "💳 Калькулятор Рассрочки 0%",
     monthsLabel: "мес.",
     perMonth: "/ в месяц",
-    aboutTitle: "🚲 О Флагманском Центре BICYCLES",
-    aboutDesc:
-      "BICYCLES — первый премиальный шоурум велосипедов в Узбекистане. С 2020 года мы являемся официальным партнером Trek, Specialized, Cannondale, Giant, Scott, Bianchi и Pinarello.",
     statClients: "Довольных клиентов",
     statWarranty: "Официальная гарантия",
     statDelivery: "Быстрая доставка",
@@ -372,7 +365,7 @@ const translations = {
     calcShowBikesBtn: "View Matching Bikes →",
     popularTitle: "Flagship & Popular Models",
     popularSub: "Top-rated bicycles with multi-photo gallery & video reviews",
-    viewAllCatalogBtn: "View All 15+ Models →",
+    viewAllCatalogBtn: "View All Models →",
     whyTitle: "Why Choose BICYCLES Flagship?",
     whySub: "Unmatched service standards and guarantees for every rider",
     reviewsTitle: "Verified Rider Reviews",
@@ -409,9 +402,6 @@ const translations = {
     installmentTitle: "💳 0% Installment Calculator",
     monthsLabel: "mo",
     perMonth: "/ month",
-    aboutTitle: "🚲 About BICYCLES Flagship Center",
-    aboutDesc:
-      "BICYCLES is Uzbekistan's premier flagship bicycle showroom. Since 2020, we have been an authorized partner of Trek, Specialized, Cannondale, Giant, Scott, Bianchi, and Pinarello.",
     statClients: "Happy Riders",
     statWarranty: "Official Warranty",
     statDelivery: "Fast Delivery",
@@ -490,6 +480,340 @@ const translations = {
     toastDeleted: "🗑️ Product deleted",
     toastReset: "🔄 Default catalog restored",
     toastSettingsSaved: "✅ Storefront settings saved!",
+  },
+};
+
+// KENGAYTIRILGAN "BIZ HAQIMIZDA" MA'LUMOTLARI (UZ / RU / EN)
+const aboutContent = {
+  uz: {
+    badge: "✦ BICYCLES FLAGSHIP STORY • 2020–2026",
+    heroTitle: "O'zbekistondagi birinchi premium velosipedlar ekotizimi",
+    heroP1:
+      "BICYCLES — bu shunchaki velosiped do'koni emas, balki sog'lom turmush tarzi, ilg'or muhandislik va professional velosport madaniyatini birlashtiruvchi flagman markazdir.",
+    heroP2:
+      "2020-yilda kichik texnik ustaxonadan boshlangan yo'limiz bugungi kunda Toshkent markazidagi 450 m² maydonga ega zamonaviy showroom, Shimano sertifikatlangan servis zonasi va O'zbekiston bo'ylab 5,000 dan ortiq mamnun velosipedchilarga yetib keldi.",
+    expBadge: "6+ Yillik Tajriba",
+    ctaCatalog: "Kolleksiyani ko'rish →",
+    ctaContact: "Showroomga yozilish",
+    kpiList: [
+      { value: "5,000+", label: "Mamnun mijozlar" },
+      { value: "15+", label: "Jahon brendlari" },
+      { value: "450 m²", label: "Flagship Showroom" },
+      { value: "99.4%", label: "Ijobiy tavsiyalar" },
+    ],
+    valuesTitle: "Missiyamiz va Asosiy Qadriyatlarimiz",
+    valuesSub: "Har bir velosipedchi uchun xavfsiz, qulay va unutilmas tajriba yaratamiz",
+    values: [
+      {
+        icon: "🏆",
+        title: "100% Original va Sertifikat",
+        desc: "Trek, Specialized, Pinarello, Cannondale va Scott zavodlaridan to'g'ridan-to'g'ri keltirilgan rasmiy seriyali modellar.",
+      },
+      {
+        icon: "📐",
+        title: "Individual Bike-Fitting",
+        desc: "Har bir xaridorning bo'yi, qo'l va oyoq uzunligiga qarab o'rindiq, rul va amortizator bosimi aniq sozlab beriladi.",
+      },
+      {
+        icon: "🛠️",
+        title: "Professional Servis Markazi",
+        desc: "Zamonaviy diagnostika uskunalari, gidravlik tormozlarni shamollatish va karbon ramalarni tekshirish xizmati.",
+      },
+      {
+        icon: "🌱",
+        title: "Ekologik Shahar Harakati",
+        desc: "Toshkent ko'chalarida tirbandliksiz, toza havo va sog'lom hayot tarzini ommalashtirishga hissa qo'shamiz.",
+      },
+    ],
+    timelineTitle: "2020–2026 Rivojlanish Yo'limiz",
+    timelineSub: "Har bir yil — yangi yutuqlar va mijozlar ishonchi",
+    timeline: [
+      {
+        year: "2020",
+        title: "Ilk Ustaxona va Do'kon",
+        desc: "Toshkentda velosipedlarni ta'mirlash va yig'ishga ixtisoslashgan birinchi studiyamiz ish boshladi.",
+      },
+      {
+        year: "2022",
+        title: "Rasmiy Distribyutorlik",
+        desc: "Trek, Giant va Cube brendlari bilan to'g'ridan-to'g'ri hamkorlik shartnomalari imzolandi.",
+      },
+      {
+        year: "2024",
+        title: "Shayxontohur Flagship Showroom",
+        desc: "Navoiy ko'chasida 450 m² maydondagi ko'rgazma zali va test-drayv hududi ochildi.",
+      },
+      {
+        year: "2026",
+        title: "Raqamli Ekotizim va Pinarello",
+        desc: "Pinarello karbon kolleksiyasi, aqlli rama kalkulyatori va 24 soatlik tezkor yetkazib berish ishga tushdi.",
+      },
+    ],
+    workshopBadge: "🔧 SERTIFIKATLANGAN USTAXONA",
+    workshopTitle: "Har bir velosiped topshirilishidan oldin 24 nuqtali tekshiruvdan o'tadi",
+    workshopDesc:
+      "Biz velosipedni qutida emas, balki ustalarimiz tomonidan to'liq yig'ilgan, moylangan, tormozlari va tezlik uzatmalari ideal sozlangan holda qo'lingizga topshiramiz.",
+    workshopPoints: [
+      "Shimano va SRAM uzatmalar tizimini mikro-sozlash",
+      "Gidravlik diskli tormozlar bosimini tekshirish",
+      "Old va orqa amortizatorlarni vazningizga moslash",
+      "Xariddan so'ng 6 oy davomida mutlaqo bepul texnik ko'rik",
+    ],
+    teamTitle: "BICYCLES Mutaxassislar Jamoasi",
+    teamSub: "Velosportni sevadigan va o'z ishining ustasi bo'lgan jamoa",
+    team: [
+      {
+        name: "Abdulbosit Qodirov",
+        role: "Asoschi & Bosh Direktor",
+        exp: "6+ yillik tajriba",
+        avatar: "👨‍💼",
+        bio: "BICYCLES loyihasi asoschisi, jahon brendlari bilan hamkorlik va mijozlar servisi strategiyasi rahbari.",
+      },
+      {
+        name: "Temur Rustamov",
+        role: "Bosh Velomexanik",
+        exp: "8 yillik tajriba",
+        avatar: "🔧",
+        bio: "Shimano va SRAM sertifikatlangan ustasi, karbon ramalar va gidravlik tizimlar bo'yicha ekspert.",
+      },
+      {
+        name: "Aziza Karimova",
+        role: "Bike-Fitting Mutaxassisi",
+        exp: "5 yillik tajriba",
+        avatar: "📐",
+        bio: "Har bir mijozning anatomiyasiga mos rama o'lchami va qulay o'tirish geometriyasini tanlab beradi.",
+      },
+      {
+        name: "Davronbek Yusupov",
+        role: "Logistika va Showroom Rahbari",
+        exp: "5 yillik tajriba",
+        avatar: "🚚",
+        bio: "Toshkent va viloyatlarga 24 soat ichida xavfsiz yetkazib berish va test-drayvlarni tashkil etadi.",
+      },
+    ],
+    ctaBannerTitle: "O'zingizga mos velosipedni tanlashga tayyormisiz?",
+    ctaBannerSub:
+      "Katalogimizdagi 15+ premium modellarni ko'ring yoki showroomimizga tashrif buyurib bepul test-drayv qiling.",
+  },
+  ru: {
+    badge: "✦ BICYCLES FLAGSHIP STORY • 2020–2026",
+    heroTitle: "Первая премиальная велоэкосистема в Узбекистане",
+    heroP1:
+      "BICYCLES — это не просто веломагазин, а флагманский центр, объединяющий здоровый образ жизни, передовую инженерию и культуру велоспорта.",
+    heroP2:
+      "Начав с небольшой мастерской в 2020 году, сегодня мы выросли в современный шоурум площадью 450 м² в центре Ташкента с сертифицированным сервис-центром и более чем 5 000 довольных райдеров.",
+    expBadge: "6+ Лет Опыта",
+    ctaCatalog: "Смотреть коллекцию →",
+    ctaContact: "Записаться в шоурум",
+    kpiList: [
+      { value: "5,000+", label: "Довольных клиентов" },
+      { value: "15+", label: "Мировых брендов" },
+      { value: "450 м²", label: "Flagship Шоурум" },
+      { value: "99.4%", label: "Положительных отзывов" },
+    ],
+    valuesTitle: "Наша Миссия и Ключевые Ценности",
+    valuesSub: "Создаем безопасный, комфортный и вдохновляющий опыт для каждого велосипедиста",
+    values: [
+      {
+        icon: "🏆",
+        title: "100% Оригинал и Сертификаты",
+        desc: "Прямые поставки с заводов Trek, Specialized, Pinarello, Cannondale и Scott с официальными серийными номерами.",
+      },
+      {
+        icon: "📐",
+        title: "Индивидуальный Bike-Fitting",
+        desc: "Точная настройка высоты седла, выноса руля и давления в амортизаторах под ваш рост и стиль катания.",
+      },
+      {
+        icon: "🛠️",
+        title: "Профессиональный Сервис-Центр",
+        desc: "Современное оборудование для диагностики, прокачки гидравлических тормозов и обслуживания карбоновых рам.",
+      },
+      {
+        icon: "🌱",
+        title: "Экологичный Город",
+        desc: "Развиваем культуру передвижения без пробок, чистый воздух и активный образ жизни в Ташкенте.",
+      },
+    ],
+    timelineTitle: "История Развития 2020–2026",
+    timelineSub: "Каждый год — новые достижения и доверие тысяч клиентов",
+    timeline: [
+      {
+        year: "2020",
+        title: "Первая Студия и Мастерская",
+        desc: "Открытие нашей первой студии в Ташкенте по профессиональной сборке и настройке велосипедов.",
+      },
+      {
+        year: "2022",
+        title: "Официальное Партнерство",
+        desc: "Подписание прямых контрактов с мировыми брендами Trek, Giant и Cube.",
+      },
+      {
+        year: "2024",
+        title: "Флагманский Шоурум",
+        desc: "Открытие выставочного зала площадью 450 м² и зоны тест-драйва на улице Навои.",
+      },
+      {
+        year: "2026",
+        title: "Цифровая Экосистема и Pinarello",
+        desc: "Запуск карбоновой линейки Pinarello, умного калькулятора рамы и доставки за 24 часа.",
+      },
+    ],
+    workshopBadge: "🔧 СЕРТИФИЦИРОВАННАЯ МАСТЕРСКАЯ",
+    workshopTitle: "Каждый велосипед проходит 24-точечную проверку перед выдачей",
+    workshopDesc:
+      "Мы передаем велосипед не в коробке, а полностью собранным, смазанным и идеально настроенным нашими механиками.",
+    workshopPoints: [
+      "Микронастройка трансмиссий Shimano и SRAM",
+      "Проверка давления и прокачка гидравлических тормозов",
+      "Настройка воздушных вилок и амортизаторов под ваш вес",
+      "Полностью бесплатное ТО в течение первых 6 месяцев",
+    ],
+    teamTitle: "Команда Экспертов BICYCLES",
+    teamSub: "Люди, влюбленные в велоспорт и знающие каждую деталь",
+    team: [
+      {
+        name: "Абдулбосит Кодиров",
+        role: "Основатель и Генеральный директор",
+        exp: "6+ лет опыта",
+        avatar: "👨‍💼",
+        bio: "Основатель BICYCLES, руководитель стратегии партнерства с мировыми брендами и клиентского сервиса.",
+      },
+      {
+        name: "Темур Рустамов",
+        role: "Главный веломеханик",
+        exp: "8 лет опыта",
+        avatar: "🔧",
+        bio: "Сертифицированный мастер Shimano и SRAM, эксперт по карбоновым рамам и гидравлике.",
+      },
+      {
+        name: "Азиза Каримова",
+        role: "Специалист по Bike-Fitting",
+        exp: "5 лет опыта",
+        avatar: "📐",
+        bio: "Подбирает идеальную геометрию рамы и посадку с учетом анатомии каждого райдера.",
+      },
+      {
+        name: "Давронбек Юсупов",
+        role: "Руководитель логистики и шоурума",
+        exp: "5 лет опыта",
+        avatar: "🚚",
+        bio: "Отвечает за бережную доставку за 24 часа и организацию тест-драйвов.",
+      },
+    ],
+    ctaBannerTitle: "Готовы выбрать свой идеальный велосипед?",
+    ctaBannerSub:
+      "Изучите 15+ премиальных моделей в каталоге или запишитесь на бесплатный тест-драйв в нашем шоуруме.",
+  },
+  en: {
+    badge: "✦ BICYCLES FLAGSHIP STORY • 2020–2026",
+    heroTitle: "Uzbekistan's premier flagship bicycle ecosystem",
+    heroP1:
+      "BICYCLES is more than a bike shop — it is a flagship destination uniting active living, precision engineering, and modern cycling culture.",
+    heroP2:
+      "Starting from a dedicated workshop in 2020, we have grown into a 450 m² flagship showroom in central Tashkent with a certified service center and over 5,000 happy riders across Uzbekistan.",
+    expBadge: "6+ Years Experience",
+    ctaCatalog: "Explore Collection →",
+    ctaContact: "Book Showroom Visit",
+    kpiList: [
+      { value: "5,000+", label: "Happy Riders" },
+      { value: "15+", label: "Global Brands" },
+      { value: "450 m²", label: "Flagship Showroom" },
+      { value: "99.4%", label: "Positive Reviews" },
+    ],
+    valuesTitle: "Our Mission & Core Values",
+    valuesSub: "Crafting a safe, effortless, and inspiring ride for every cyclist",
+    values: [
+      {
+        icon: "🏆",
+        title: "100% Authentic & Certified",
+        desc: "Direct shipments from Trek, Specialized, Pinarello, Cannondale, and Scott with verified factory serial numbers.",
+      },
+      {
+        icon: "📐",
+        title: "Custom Bike-Fitting",
+        desc: "Precision saddle height, stem reach, and suspension pressure calibration tailored to your exact height and posture.",
+      },
+      {
+        icon: "🛠️",
+        title: "Certified Service Center",
+        desc: "Advanced diagnostic tools, hydraulic brake bleeding, and carbon frame inspection by trained technicians.",
+      },
+      {
+        icon: "🌱",
+        title: "Eco-Friendly Urban Mobility",
+        desc: "Promoting traffic-free commuting, cleaner air, and an energetic lifestyle across Tashkent.",
+      },
+    ],
+    timelineTitle: "Our Journey 2020–2026",
+    timelineSub: "Every year marked by new milestones and rider trust",
+    timeline: [
+      {
+        year: "2020",
+        title: "First Studio & Workshop",
+        desc: "Launched our first bicycle tuning and custom assembly studio in Tashkent.",
+      },
+      {
+        year: "2022",
+        title: "Authorized Brand Partnerships",
+        desc: "Signed direct distribution agreements with Trek, Giant, and Cube.",
+      },
+      {
+        year: "2024",
+        title: "Shaykhontohur Flagship Showroom",
+        desc: "Opened our 450 m² showroom and outdoor test-ride zone on Navoi Street.",
+      },
+      {
+        year: "2026",
+        title: "Digital Ecosystem & Pinarello",
+        desc: "Introduced Pinarello carbon models, smart frame sizing, and 24-hour doorstep delivery.",
+      },
+    ],
+    workshopBadge: "🔧 CERTIFIED WORKSHOP",
+    workshopTitle: "Every bicycle undergoes a 24-point inspection before handover",
+    workshopDesc:
+      "We never hand over a bike in a cardboard box — our mechanics assemble, lubricate, and fine-tune brakes and gears so it is road-ready.",
+    workshopPoints: [
+      "Micro-indexing of Shimano & SRAM drivetrains",
+      "Hydraulic disc brake pressure & rotor alignment check",
+      "Air fork & rear shock tuning matched to rider weight",
+      "100% free maintenance inspections for the first 6 months",
+    ],
+    teamTitle: "Meet the BICYCLES Team",
+    teamSub: "Passionate cyclists and certified specialists dedicated to your ride",
+    team: [
+      {
+        name: "Abdulbosit Qodirov",
+        role: "Founder & CEO",
+        exp: "6+ yrs experience",
+        avatar: "👨‍💼",
+        bio: "Founder of BICYCLES, leading global brand partnerships and flagship customer experience.",
+      },
+      {
+        name: "Temur Rustamov",
+        role: "Head Bicycle Mechanic",
+        exp: "8 yrs experience",
+        avatar: "🔧",
+        bio: "Shimano & SRAM certified technician specializing in carbon frames and hydraulic systems.",
+      },
+      {
+        name: "Aziza Karimova",
+        role: "Bike-Fitting Specialist",
+        exp: "5 yrs experience",
+        avatar: "📐",
+        bio: "Calculates ideal frame geometry and ergonomic riding posture for every customer.",
+      },
+      {
+        name: "Davronbek Yusupov",
+        role: "Showroom & Logistics Lead",
+        exp: "5 yrs experience",
+        avatar: "🚚",
+        bio: "Oversees 24-hour safe delivery across Uzbekistan and daily showroom test rides.",
+      },
+    ],
+    ctaBannerTitle: "Ready to find your perfect bicycle?",
+    ctaBannerSub:
+      "Browse 15+ flagship models in our catalog or visit our showroom for a complimentary test ride.",
   },
 };
 
@@ -773,304 +1097,49 @@ const initialBikesData = [
 ];
 
 const showroomPhotos = [
-  {
-    id: 1,
-    title: "Carbon Aero Cockpit",
-    url: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 2,
-    title: "Mountain Trail Pro",
-    url: "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 3,
-    title: "Urban Stealth E-Bike",
-    url: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 4,
-    title: "Pro Peloton Series",
-    url: "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 5,
-    title: "Enduro Suspension",
-    url: "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 6,
-    title: "City Commuter Edition",
-    url: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=900&q=85",
-  },
+  { id: 1, title: "Carbon Aero Cockpit", url: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=85" },
+  { id: 2, title: "Mountain Trail Pro", url: "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=900&q=85" },
+  { id: 3, title: "Urban Stealth E-Bike", url: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=85" },
+  { id: 4, title: "Pro Peloton Series", url: "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=900&q=85" },
+  { id: 5, title: "Enduro Suspension", url: "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=900&q=85" },
+  { id: 6, title: "City Commuter Edition", url: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=900&q=85" },
 ];
 
 const catalogVideos = [
-  {
-    id: 101,
-    title: {
-      uz: "2026 Eng yaxshi Tog' velosipedlari (MTB) taqqoslash",
-      ru: "Сравнение лучших горных велосипедов (MTB) 2026",
-      en: "2026 Best Mountain Bikes (MTB) Comparison",
-    },
-    duration: "12:45",
-    category: { uz: "Video Sharh", ru: "Видеообзор", en: "Video Review" },
-    embedUrl: "https://www.youtube.com/embed/2y4b_eB47zY",
-  },
-  {
-    id: 102,
-    title: {
-      uz: "Shahar va Shosse velosipedi: Qaysi birini tanlash kerak?",
-      ru: "Городской или шоссейный велосипед: что выбрать?",
-      en: "City vs Road Bike: Which One Should You Choose?",
-    },
-    duration: "09:18",
-    category: { uz: "Maslahat", ru: "Советы", en: "Buying Guide" },
-    embedUrl: "https://www.youtube.com/embed/qM_15m9v6_U",
-  },
-  {
-    id: 103,
-    title: {
-      uz: "Elektro velosipedlar sinovi — 100 km masofa testi",
-      ru: "Тест-драйв электровелосипедов — проверка на 100 км",
-      en: "Electric Bike Test Ride — 100 km Range Challenge",
-    },
-    duration: "15:30",
-    category: { uz: "Test-Drayv", ru: "Тест-драйв", en: "Test Ride" },
-    embedUrl: "https://www.youtube.com/embed/L3K8j1V7T5I",
-  },
-  {
-    id: 104,
-    title: {
-      uz: "Velosiped zanjiri va tormozlarini uy sharoitida sozlash",
-      ru: "Настройка цепи и тормозов велосипеда в домашних условиях",
-      en: "How to Tune Your Bike Chain & Brakes at Home",
-    },
-    duration: "08:12",
-    category: { uz: "Ustaxona", ru: "Мастерская", en: "Workshop" },
-    embedUrl: "https://www.youtube.com/embed/f1nJ3E9mS3k",
-  },
-  {
-    id: 105,
-    title: {
-      uz: "BMX ekstremal tryuklar va xavfsizlik qoidalari",
-      ru: "Экстремальные трюки на BMX и правила безопасности",
-      en: "BMX Freestyle Tricks & Safety Essentials",
-    },
-    duration: "11:05",
-    category: { uz: "Sport", ru: "Спорт", en: "Sport" },
-    embedUrl: "https://www.youtube.com/embed/9h8K2p4W1nU",
-  },
-  {
-    id: 106,
-    title: {
-      uz: "Bolalar uchun birinchi velosipedni to'g'ri o'lchamda tanlash",
-      ru: "Как правильно подобрать размер первого детского велосипеда",
-      en: "How to Choose the Right First Bike Size for Kids",
-    },
-    duration: "06:50",
-    category: { uz: "Qo'llanma", ru: "Руководство", en: "Guide" },
-    embedUrl: "https://www.youtube.com/embed/vB8n2M4x9K1",
-  },
-  {
-    id: 107,
-    title: {
-      uz: "Karbon va Alyuminiy ramalar: Qaysi biri yengil va mustahkam?",
-      ru: "Карбоновая или алюминиевая рама: что легче и прочнее?",
-      en: "Carbon vs Aluminum Frames: Weight & Strength Test",
-    },
-    duration: "14:20",
-    category: { uz: "Texnologiya", ru: "Технологии", en: "Tech" },
-    embedUrl: "https://www.youtube.com/embed/oK9pQ2X8n4c",
-  },
-  {
-    id: 108,
-    title: {
-      uz: "Tog' yo'llarida xavfsiz tushish va amortizator sozlamalari",
-      ru: "Безопасный спуск в горах и настройка амортизатора",
-      en: "Mountain Downhill Control & Suspension Setup",
-    },
-    duration: "10:35",
-    category: { uz: "Pro-Mahorat", ru: "Про-навыки", en: "Pro Skills" },
-    embedUrl: "https://www.youtube.com/embed/1T8n0O6sS2c",
-  },
-  {
-    id: 109,
-    title: {
-      uz: "Shimano Deore va SRAM SX Eagle uzatmalar tizimi taqqoslash",
-      ru: "Сравнение трансмиссий Shimano Deore и SRAM SX Eagle",
-      en: "Shimano Deore vs SRAM SX Eagle Drivetrain Battle",
-    },
-    duration: "13:10",
-    category: { uz: "Komponentlar", ru: "Компоненты", en: "Components" },
-    embedUrl: "https://www.youtube.com/embed/d06s3a_lE1Y",
-  },
-  {
-    id: 110,
-    title: {
-      uz: "Uzoq masofaga velosayohat uchun zarur aksessuarlar to'plami",
-      ru: "Необходимые аксессуары для дальних велопутешествий",
-      en: "Essential Accessories for Long-Distance Cycling",
-    },
-    duration: "07:45",
-    category: { uz: "Sayohat", ru: "Путешествия", en: "Touring" },
-    embedUrl: "https://www.youtube.com/embed/kL4m9N2x7V0",
-  },
+  { id: 101, title: { uz: "2026 Eng yaxshi Tog' velosipedlari (MTB) taqqoslash", ru: "Сравнение лучших горных велосипедов (MTB) 2026", en: "2026 Best Mountain Bikes (MTB) Comparison" }, duration: "12:45", category: { uz: "Video Sharh", ru: "Видеообзор", en: "Video Review" }, embedUrl: "https://www.youtube.com/embed/2y4b_eB47zY" },
+  { id: 102, title: { uz: "Shahar va Shosse velosipedi: Qaysi birini tanlash kerak?", ru: "Городской или шоссейный велосипед: что выбрать?", en: "City vs Road Bike: Which One Should You Choose?" }, duration: "09:18", category: { uz: "Maslahat", ru: "Советы", en: "Buying Guide" }, embedUrl: "https://www.youtube.com/embed/qM_15m9v6_U" },
+  { id: 103, title: { uz: "Elektro velosipedlar sinovi — 100 km masofa testi", ru: "Тест-драйв электровелосипедов — проверка на 100 км", en: "Electric Bike Test Ride — 100 km Range Challenge" }, duration: "15:30", category: { uz: "Test-Drayv", ru: "Тест-драйв", en: "Test Ride" }, embedUrl: "https://www.youtube.com/embed/L3K8j1V7T5I" },
+  { id: 104, title: { uz: "Velosiped zanjiri va tormozlarini uy sharoitida sozlash", ru: "Настройка цепи и тормозов велосипеда в домашних условиях", en: "How to Tune Your Bike Chain & Brakes at Home" }, duration: "08:12", category: { uz: "Ustaxona", ru: "Мастерская", en: "Workshop" }, embedUrl: "https://www.youtube.com/embed/f1nJ3E9mS3k" },
+  { id: 105, title: { uz: "BMX ekstremal tryuklar va xavfsizlik qoidalari", ru: "Экстремальные трюки на BMX и правила безопасности", en: "BMX Freestyle Tricks & Safety Essentials" }, duration: "11:05", category: { uz: "Sport", ru: "Спорт", en: "Sport" }, embedUrl: "https://www.youtube.com/embed/9h8K2p4W1nU" },
+  { id: 106, title: { uz: "Bolalar uchun birinchi velosipedni to'g'ri o'lchamda tanlash", ru: "Как правильно подобрать размер первого детского велосипеда", en: "How to Choose the Right First Bike Size for Kids" }, duration: "06:50", category: { uz: "Qo'llanma", ru: "Руководство", en: "Guide" }, embedUrl: "https://www.youtube.com/embed/vB8n2M4x9K1" },
+  { id: 107, title: { uz: "Karbon va Alyuminiy ramalar: Qaysi biri yengil va mustahkam?", ru: "Карбоновая или алюминиевая рама: что легче и прочнее?", en: "Carbon vs Aluminum Frames: Weight & Strength Test" }, duration: "14:20", category: { uz: "Texnologiya", ru: "Технологии", en: "Tech" }, embedUrl: "https://www.youtube.com/embed/oK9pQ2X8n4c" },
+  { id: 108, title: { uz: "Tog' yo'llarida xavfsiz tushish va amortizator sozlamalari", ru: "Безопасный спуск в горах и настройка амортизатора", en: "Mountain Downhill Control & Suspension Setup" }, duration: "10:35", category: { uz: "Pro-Mahorat", ru: "Про-навыки", en: "Pro Skills" }, embedUrl: "https://www.youtube.com/embed/1T8n0O6sS2c" },
+  { id: 109, title: { uz: "Shimano Deore va SRAM SX Eagle uzatmalar tizimi taqqoslash", ru: "Сравнение трансмиссий Shimano Deore и SRAM SX Eagle", en: "Shimano Deore vs SRAM SX Eagle Drivetrain Battle" }, duration: "13:10", category: { uz: "Komponentlar", ru: "Компоненты", en: "Components" }, embedUrl: "https://www.youtube.com/embed/d06s3a_lE1Y" },
+  { id: 110, title: { uz: "Uzoq masofaga velosayohat uchun zarur aksessuarlar to'plami", ru: "Необходимые аксессуары для дальних велопутешествий", en: "Essential Accessories for Long-Distance Cycling" }, duration: "07:45", category: { uz: "Sayohat", ru: "Путешествия", en: "Touring" }, embedUrl: "https://www.youtube.com/embed/kL4m9N2x7V0" },
 ];
 
 const featuresData = [
-  {
-    id: 1,
-    icon: "🚚",
-    title: { uz: "Bepul yetkazib berish", ru: "Бесплатная доставка", en: "Free Doorstep Delivery" },
-    description: {
-      uz: "Toshkent shahri bo'ylab 24 soat ichida eshigingizgacha bepul yetkazib beramiz.",
-      ru: "Бесплатно доставим до вашей двери по Ташкенту в течение 24 часов.",
-      en: "Free delivery right to your door across Tashkent within 24 hours.",
-    },
-  },
-  {
-    id: 2,
-    icon: "🛡️",
-    title: { uz: "2 yillik rasmiy kafolat", ru: "Официальная гарантия 2 года", en: "2-Year Official Warranty" },
-    description: {
-      uz: "Barcha velosiped ramalari va asosiy ehtiyot qismlariga 24 oylik kafolat beriladi.",
-      ru: "На все рамы и основные комплектующие предоставляется гарантия 24 месяца.",
-      en: "All bicycle frames and core components come with a 24-month warranty.",
-    },
-  },
-  {
-    id: 3,
-    icon: "🔧",
-    title: { uz: "Bepul texnik ko'rik", ru: "Бесплатное ТО", en: "Free Maintenance Check" },
-    description: {
-      uz: "Xariddan so'ng dastlabki 6 oy davomida ustaxonamizda bepul sozlash xizmati.",
-      ru: "Бесплатная настройка и обслуживание в нашей мастерской первые 6 месяцев.",
-      en: "Complimentary tuning and inspection at our workshop for the first 6 months.",
-    },
-  },
-  {
-    id: 4,
-    icon: "💳",
-    title: { uz: "Bo'lib to'lash imkoniyati", ru: "Рассрочка без переплат", en: "Flexible Installments" },
-    description: {
-      uz: "Boshlang'ich to'lovsiz 12 oygacha muddatli to'lov asosida xarid qiling.",
-      ru: "Покупайте в рассрочку до 12 месяцев без первоначального взноса.",
-      en: "Buy on installment plans up to 12 months with zero down payment.",
-    },
-  },
-  {
-    id: 5,
-    icon: "🎯",
-    title: { uz: "Individual Bike-Fitting", ru: "Индивидуальный Bike-Fitting", en: "Custom Bike-Fitting" },
-    description: {
-      uz: "Bo'yingiz va gavda tuzilishingizga mos o'rindiq va rul balandligini sozlab beramiz.",
-      ru: "Настроим высоту седла и руля индивидуально под ваш рост и посадку.",
-      en: "We calibrate saddle and handlebar geometry to match your exact posture.",
-    },
-  },
-  {
-    id: 6,
-    icon: "🔄",
-    title: { uz: "Trade-In dasturi", ru: "Программа Trade-In", en: "Trade-In Upgrade" },
-    description: {
-      uz: "Eski velosipedingizni topshirib, yangi 2026 modelni chegirma bilan oling.",
-      ru: "Сдайте старый велосипед и получите скидку на новую модель 2026 года.",
-      en: "Trade in your previous bicycle and upgrade to a 2026 model with a discount.",
-    },
-  },
+  { id: 1, icon: "🚚", title: { uz: "Bepul yetkazib berish", ru: "Бесплатная доставка", en: "Free Doorstep Delivery" }, description: { uz: "Toshkent shahri bo'ylab 24 soat ichida eshigingizgacha bepul yetkazib beramiz.", ru: "Бесплатно доставим до вашей двери по Ташкенту в течение 24 часов.", en: "Free delivery right to your door across Tashkent within 24 hours." } },
+  { id: 2, icon: "🛡️", title: { uz: "2 yillik rasmiy kafolat", ru: "Официальная гарантия 2 года", en: "2-Year Official Warranty" }, description: { uz: "Barcha velosiped ramalari va asosiy ehtiyot qismlariga 24 oylik kafolat beriladi.", ru: "На все рамы и основные комплектующие предоставляется гарантия 24 месяца.", en: "All bicycle frames and core components come with a 24-month warranty." } },
+  { id: 3, icon: "🔧", title: { uz: "Bepul texnik ko'rik", ru: "Бесплатное ТО", en: "Free Maintenance Check" }, description: { uz: "Xariddan so'ng dastlabki 6 oy davomida ustaxonamizda bepul sozlash xizmati.", ru: "Бесплатная настройка и обслуживание в нашей мастерской первые 6 месяцев.", en: "Complimentary tuning and inspection at our workshop for the first 6 months." } },
+  { id: 4, icon: "💳", title: { uz: "Bo'lib to'lash imkoniyati", ru: "Рассрочка без переплат", en: "Flexible Installments" }, description: { uz: "Boshlang'ich to'lovsiz 12 oygacha muddatli to'lov asosida xarid qiling.", ru: "Покупайте в рассрочку до 12 месяцев без первоначального взноса.", en: "Buy on installment plans up to 12 months with zero down payment." } },
+  { id: 5, icon: "🎯", title: { uz: "Individual Bike-Fitting", ru: "Индивидуальный Bike-Fitting", en: "Custom Bike-Fitting" }, description: { uz: "Bo'yingiz va gavda tuzilishingizga mos o'rindiq va rul balandligini sozlab beramiz.", ru: "Настроим высоту седла и руля индивидуально под ваш рост и посадку.", en: "We calibrate saddle and handlebar geometry to match your exact posture." } },
+  { id: 6, icon: "🔄", title: { uz: "Trade-In dasturi", ru: "Программа Trade-In", en: "Trade-In Upgrade" }, description: { uz: "Eski velosipedingizni topshirib, yangi 2026 modelni chegirma bilan oling.", ru: "Сдайте старый велосипед и получите скидку на новую модель 2026 года.", en: "Trade in your previous bicycle and upgrade to a 2026 model with a discount." } },
 ];
 
 const reviewsData = [
-  {
-    id: 1,
-    name: "Jasurbek Karimov",
-    bike: "Trek Marlin 7 Gen 3",
-    rating: "★★★★★",
-    text: {
-      uz: "Sayt orqali buyurtma berdim, 3 soatda uyimgacha yig'ilgan va sozlangan holda olib kelishdi. Sifati zo'r!",
-      ru: "Заказал через сайт, привезли за 3 часа уже собранным и настроенным. Качество на высоте!",
-      en: "Ordered via the website and received it fully assembled and tuned within 3 hours. Top quality!",
-    },
-  },
-  {
-    id: 2,
-    name: "Malika Rustamova",
-    bike: "Specialized Sirrus X 4.0",
-    rating: "★★★★★",
-    text: {
-      uz: "Shahar bo'ylab haydash uchun juda yengil va qulay velosiped. Kalkulyator orqali M o'lchamini aniq topdim.",
-      ru: "Очень легкий и комфортный велосипед для города. Калькулятор точно подсказал размер M.",
-      en: "Super lightweight and smooth for city rides. The frame calculator nailed my M size.",
-    },
-  },
-  {
-    id: 3,
-    name: "Sardor Alimov",
-    bike: "Pinarello Dogma F Carbon",
-    rating: "★★★★★",
-    text: {
-      uz: "Original karbon rama va Dura-Ace uzatmalar tizimi. Toshkentdagi eng zo'r velosiped showroomi!",
-      ru: "Оригинальная карбоновая рама и трансмиссия Dura-Ace. Лучший велошоурум в Ташкенте!",
-      en: "Authentic carbon frame and Dura-Ace shifting. Hands down the finest bike showroom in Tashkent!",
-    },
-  },
+  { id: 1, name: "Jasurbek Karimov", bike: "Trek Marlin 7 Gen 3", rating: "★★★★★", text: { uz: "Sayt orqali buyurtma berdim, 3 soatda uyimgacha yig'ilgan va sozlangan holda olib kelishdi. Sifati zo'r!", ru: "Заказал через сайт, привезли за 3 часа уже собранным и настроенным. Качество на высоте!", en: "Ordered via the website and received it fully assembled and tuned within 3 hours. Top quality!" } },
+  { id: 2, name: "Malika Rustamova", bike: "Specialized Sirrus X 4.0", rating: "★★★★★", text: { uz: "Shahar bo'ylab haydash uchun juda yengil va qulay velosiped. Kalkulyator orqali M o'lchamini aniq topdim.", ru: "Очень легкий и комфортный велосипед для города. Калькулятор точно подсказал размер M.", en: "Super lightweight and smooth for city rides. The frame calculator nailed my M size." } },
+  { id: 3, name: "Sardor Alimov", bike: "Pinarello Dogma F Carbon", rating: "★★★★★", text: { uz: "Original karbon rama va Dura-Ace uzatmalar tizimi. Toshkentdagi eng zo'r velosiped showroomi!", ru: "Оригинальная карбоновая рама и трансмиссия Dura-Ace. Лучший велошоурум в Ташкенте!", en: "Authentic carbon frame and Dura-Ace shifting. Hands down the finest bike showroom in Tashkent!" } },
 ];
 
 const faqData = [
-  {
-    id: 1,
-    q: {
-      uz: "Velosipedlar yig'ilgan holda yetkazib beriladimi?",
-      ru: "Велосипеды доставляются в собранном виде?",
-      en: "Are bicycles delivered fully assembled?",
-    },
-    a: {
-      uz: "Ha, har bir velosiped ustalarimiz tomonidan to'liq yig'iladi, tormoz va tezlik uzatmalari sozlanib, tayyor holda yetkaziladi.",
-      ru: "Да, каждый велосипед полностью собирается и настраивается нашими мастерами перед доставкой.",
-      en: "Yes, every bicycle is assembled, brake-tested, and derailleur-tuned by our mechanics before delivery.",
-    },
-  },
-  {
-    id: 2,
-    q: {
-      uz: "Bo'lib to'lash (muddatli to'lov) shartlari qanday?",
-      ru: "Какие условия рассрочки?",
-      en: "How do the installment plans work?",
-    },
-    a: {
-      uz: "Boshlang'ich to'lovsiz 3, 6 yoki 12 oyga bo'lib to'lash imkoniyati mavjud. Faqat pasport va bank kartasi kifoya.",
-      ru: "Доступна рассрочка на 3, 6 или 12 месяцев без первоначального взноса. Нужен только паспорт и карта.",
-      en: "You can split payments over 3, 6, or 12 months with 0% down payment using just your ID and bank card.",
-    },
-  },
-  {
-    id: 3,
-    q: {
-      uz: "Kafolat nimalarni o'z ichiga oladi?",
-      ru: "Что покрывает официальная гарантия?",
-      en: "What does the 2-year warranty cover?",
-    },
-    a: {
-      uz: "Ramaga 24 oy rasmiy kafolat beriladi hamda dastlabki 6 oy ichida barcha texnik ko'rik va sozlashlar mutlaqo bepul.",
-      ru: "На раму действует гарантия 24 месяца, а первые 6 месяцев все ТО и настройки полностью бесплатны.",
-      en: "The frame is covered for 24 months, plus all tune-ups and inspections are 100% free during the first 6 months.",
-    },
-  },
+  { id: 1, q: { uz: "Velosipedlar yig'ilgan holda yetkazib beriladimi?", ru: "Велосипеды доставляются в собранном виде?", en: "Are bicycles delivered fully assembled?" }, a: { uz: "Ha, har bir velosiped ustalarimiz tomonidan to'liq yig'iladi, tormoz va tezlik uzatmalari sozlanib, tayyor holda yetkaziladi.", ru: "Да, каждый велосипед полностью собирается и настраивается нашими мастерами перед доставкой.", en: "Yes, every bicycle is assembled, brake-tested, and derailleur-tuned by our mechanics before delivery." } },
+  { id: 2, q: { uz: "Bo'lib to'lash (muddatli to'lov) shartlari qanday?", ru: "Какие условия рассрочки?", en: "How do the installment plans work?" }, a: { uz: "Boshlang'ich to'lovsiz 3, 6 yoki 12 oyga bo'lib to'lash imkoniyati mavjud. Faqat pasport va bank kartasi kifoya.", ru: "Доступна рассрочка на 3, 6 или 12 месяцев без первоначального взноса. Нужен только паспорт и карта.", en: "You can split payments over 3, 6, or 12 months with 0% down payment using just your ID and bank card." } },
+  { id: 3, q: { uz: "Kafolat nimalarni o'z ichiga oladi?", ru: "Что покрывает официальная гарантия?", en: "What does the 2-year warranty cover?" }, a: { uz: "Ramaga 24 oy rasmiy kafolat beriladi hamda dastlabki 6 oy ichida barcha texnik ko'rik va sozlashlar mutlaqo bepul.", ru: "На раму действует гарантия 24 месяца, а первые 6 месяцев все ТО и настройки полностью бесплатны.", en: "The frame is covered for 24 months, plus all tune-ups and inspections are 100% free during the first 6 months." } },
 ];
 
-const brandsList = [
-  "TREK",
-  "SPECIALIZED",
-  "CANNONDALE",
-  "PINARELLO",
-  "SCOTT",
-  "GIANT",
-  "BIANCHI",
-  "CUBE",
-  "MERIDA",
-  "VANMOOF",
-];
+const brandsList = ["TREK", "SPECIALIZED", "CANNONDALE", "PINARELLO", "SCOTT", "GIANT", "BIANCHI", "CUBE", "MERIDA", "VANMOOF"];
 
 const getLocalized = (val, lang) => {
   if (typeof val === "object" && val !== null) {
@@ -1110,12 +1179,8 @@ const BikeCard = ({
         <div className="bike-card__badges">
           {bike.isNew && <span className="bike-card__badge badge--new">{t.badgeNew}</span>}
           {bike.isHit && <span className="bike-card__badge badge--hit">{t.badgeHit}</span>}
-          {discountPct > 0 && (
-            <span className="bike-card__badge badge--sale">-{discountPct}%</span>
-          )}
-          {bike.rating && (
-            <span className="bike-card__badge badge--rating">★ {bike.rating}</span>
-          )}
+          {discountPct > 0 && <span className="bike-card__badge badge--sale">-{discountPct}%</span>}
+          {bike.rating && <span className="bike-card__badge badge--rating">★ {bike.rating}</span>}
         </div>
 
         <div className="bike-card__top-right">
@@ -1165,10 +1230,7 @@ const BikeCard = ({
             🔍 {t.quickView}
           </button>
           {bike.videoUrl && (
-            <button
-              className="media-pill media-pill--video"
-              onClick={() => onWatchVideo(bike)}
-            >
+            <button className="media-pill media-pill--video" onClick={() => onWatchVideo(bike)}>
               {t.videoReview}
             </button>
           )}
@@ -1207,11 +1269,11 @@ const BikeCard = ({
   );
 };
 
-const CART_KEY = "bicycles_cart_v8";
-const FAV_KEY = "bicycles_favorites_v8";
-const BIKES_KEY = "bicycles_items_v8";
-const ORDERS_KEY = "bicycles_orders_crm_v8";
-const SETTINGS_KEY = "bicycles_store_settings_v8";
+const CART_KEY = "bicycles_cart_v9";
+const FAV_KEY = "bicycles_favorites_v9";
+const BIKES_KEY = "bicycles_items_v9";
+const ORDERS_KEY = "bicycles_orders_crm_v9";
+const SETTINGS_KEY = "bicycles_store_settings_v9";
 const LANG_KEY = "bicycles_lang";
 
 export default function App() {
@@ -1225,21 +1287,16 @@ export default function App() {
   });
 
   const t = translations[lang];
+  const ab = aboutContent[lang];
 
   useEffect(() => {
     localStorage.setItem(LANG_KEY, lang);
   }, [lang]);
 
-  // Do'kon sozlamalari (Admin paneldan boshqariladi)
   const [storeSettings, setStoreSettings] = useState(() => {
     try {
       const saved = localStorage.getItem(SETTINGS_KEY);
-      return saved
-        ? JSON.parse(saved)
-        : {
-            bannerText: "",
-            showroomPhone: "+998 (90) 123-45-67",
-          };
+      return saved ? JSON.parse(saved) : { bannerText: "", showroomPhone: "+998 (90) 123-45-67" };
     } catch {
       return { bannerText: "", showroomPhone: "+998 (90) 123-45-67" };
     }
@@ -1276,7 +1333,6 @@ export default function App() {
     }
   });
 
-  // CRM Buyurtmalar tarixi (Admin panel uchun)
   const [ordersHistory, setOrdersHistory] = useState(() => {
     try {
       const saved = localStorage.getItem(ORDERS_KEY);
@@ -1293,24 +1349,19 @@ export default function App() {
   const [compareList, setCompareList] = useState([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
 
-  // Katalog filtrlari va saralash
   const [selectedCategoryKey, setSelectedCategoryKey] = useState("ALL");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("default");
   const [onlyNew, setOnlyNew] = useState(false);
   const [onlyDiscount, setOnlyDiscount] = useState(false);
 
-  // Modallar
   const [activeVideoBike, setActiveVideoBike] = useState(null);
   const [quickViewBike, setQuickViewBike] = useState(null);
   const [quickViewPhotoIdx, setQuickViewPhotoIdx] = useState(0);
   const [installmentMonths, setInstallmentMonths] = useState(12);
 
-  // Aqlli O'lcham Kalkulyatori holatlari
   const [riderHeight, setRiderHeight] = useState(175);
   const [riderStyleKey, setRiderStyleKey] = useState("catMtb");
-
-  // FAQ Accordion
   const [openFaqId, setOpenFaqId] = useState(1);
 
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -1327,7 +1378,7 @@ export default function App() {
 
   // Enterprise Admin Panel (login: salom, parol: 321)
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [adminTab, setAdminTab] = useState("analytics"); // analytics | products | orders | settings
+  const [adminTab, setAdminTab] = useState("analytics");
   const [loginInput, setLoginInput] = useState("");
   const [passwordInput, setPasswordInput] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -1367,6 +1418,11 @@ export default function App() {
     setTimeout(() => setToastMsg(""), 3000);
   };
 
+  const navigatePage = (page) => {
+    setActivePage(page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const handleToggleFavorite = (bike) => {
     setFavorites((prev) => {
       const exists = prev.some((item) => item.id === bike.id);
@@ -1383,9 +1439,7 @@ export default function App() {
   const handleToggleCompare = (bike) => {
     setCompareList((prev) => {
       const exists = prev.some((item) => item.id === bike.id);
-      if (exists) {
-        return prev.filter((item) => item.id !== bike.id);
-      }
+      if (exists) return prev.filter((item) => item.id !== bike.id);
       if (prev.length >= 3) {
         showToast(t.toastCompMax);
         return prev;
@@ -1417,10 +1471,7 @@ export default function App() {
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: TELEGRAM_CHAT_ID,
-          text,
-        }),
+        body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text }),
       }
     );
     return res.ok;
@@ -1444,7 +1495,6 @@ export default function App() {
       "uz-UZ"
     )} so'm`;
 
-    // CRM jurnaliga ham yozamiz
     const newOrderRecord = {
       id: Date.now(),
       customer: orderName,
@@ -1542,19 +1592,12 @@ export default function App() {
     setMarkHit(Boolean(bike.isHit));
     setAdminTab("products");
     setTimeout(() => {
-      if (adminFormRef.current) {
-        adminFormRef.current.scrollIntoView({ behavior: "smooth" });
-      }
+      adminFormRef.current?.scrollIntoView({ behavior: "smooth" });
     }, 100);
   };
 
   const handleDuplicateBike = (bike) => {
-    const copy = {
-      ...bike,
-      id: Date.now(),
-      title: `${bike.title} (Pro Edition)`,
-      isNew: true,
-    };
+    const copy = { ...bike, id: Date.now(), title: `${bike.title} (Pro Edition)`, isNew: true };
     setBikes((prev) => [copy, ...prev]);
     showToast(t.toastDuplicated);
   };
@@ -1615,7 +1658,6 @@ export default function App() {
     resetAdminForm();
   };
 
-  // Aqlli rama o'lchami hisoblash
   const getRecommendedSize = () => {
     if (riderHeight < 155) return { frame: "XS (14\" / 48 sm)", wheel: "26\" / 27.5\"" };
     if (riderHeight < 168) return { frame: "S (16\" / 51 sm)", wheel: "27.5\" / 29\"" };
@@ -1625,7 +1667,6 @@ export default function App() {
   };
 
   const sizeRec = getRecommendedSize();
-
   const categoryKeys = ["ALL", "catMtb", "catCity", "catRoad", "catEbike", "catBmx", "catKids"];
 
   const filteredBikes = bikes
@@ -1678,38 +1719,38 @@ export default function App() {
       {/* GLASSMORPHIC NAVBAR */}
       <header className="navbar">
         <div className="container navbar__inner">
-          <h1 className="logo" onClick={() => setActivePage("home")}>
+          <h1 className="logo" onClick={() => navigatePage("home")}>
             🚲 BICYCLES
           </h1>
 
           <nav className="nav-links">
             <button
               className={`nav-link ${activePage === "home" ? "active" : ""}`}
-              onClick={() => setActivePage("home")}
+              onClick={() => navigatePage("home")}
             >
               {t.navHome}
             </button>
             <button
               className={`nav-link ${activePage === "catalog" ? "active" : ""}`}
-              onClick={() => setActivePage("catalog")}
+              onClick={() => navigatePage("catalog")}
             >
               {t.navCatalog}
             </button>
             <button
               className={`nav-link ${activePage === "about" ? "active" : ""}`}
-              onClick={() => setActivePage("about")}
+              onClick={() => navigatePage("about")}
             >
               {t.navAbout}
             </button>
             <button
               className={`nav-link ${activePage === "contact" ? "active" : ""}`}
-              onClick={() => setActivePage("contact")}
+              onClick={() => navigatePage("contact")}
             >
               {t.navContact}
             </button>
             <button
               className={`nav-link ${activePage === "admin" ? "active" : ""}`}
-              onClick={() => setActivePage("admin")}
+              onClick={() => navigatePage("admin")}
             >
               🔐 {t.navAdmin}
             </button>
@@ -1833,7 +1874,6 @@ export default function App() {
                       </h2>
                     </div>
 
-                    {/* 0% Muddatli to'lov kalkulyatori */}
                     <div className="installment-box">
                       <p className="installment-title">{t.installmentTitle}</p>
                       <div className="installment-months">
@@ -1888,7 +1928,7 @@ export default function App() {
         </div>
       )}
 
-      {/* ⚖️ TAQQOSLASH DRAWER */}
+      {/* TAQQOSLASH DRAWER */}
       {isCompareOpen && (
         <div className="cart-drawer-backdrop" onClick={() => setIsCompareOpen(false)}>
           <div className="cart-drawer wide-drawer" onClick={(e) => e.stopPropagation()}>
@@ -1942,7 +1982,7 @@ export default function App() {
         </div>
       )}
 
-      {/* ❤️ IZBRANNOE DRAWER */}
+      {/* IZBRANNOE DRAWER */}
       {isFavOpen && (
         <div className="cart-drawer-backdrop" onClick={() => setIsFavOpen(false)}>
           <div className="cart-drawer" onClick={(e) => e.stopPropagation()}>
@@ -2006,7 +2046,7 @@ export default function App() {
         </div>
       )}
 
-      {/* 🛒 SAVAT DRAWER */}
+      {/* SAVAT DRAWER */}
       {isCartOpen && (
         <div className="cart-drawer-backdrop" onClick={() => setIsCartOpen(false)}>
           <div className="cart-drawer" onClick={(e) => e.stopPropagation()}>
@@ -2092,7 +2132,6 @@ export default function App() {
       {activePage === "home" && (
         <main>
           <div className="container">
-            {/* FLAGSHIP HERO */}
             <section className="hero">
               <div className="hero__grid">
                 <div className="hero__content">
@@ -2102,7 +2141,7 @@ export default function App() {
                   <div className="hero__btns">
                     <button
                       className="hero-primary-btn"
-                      onClick={() => setActivePage("catalog")}
+                      onClick={() => navigatePage("catalog")}
                     >
                       {t.heroCatalogBtn}
                     </button>
@@ -2151,7 +2190,6 @@ export default function App() {
             </section>
           </div>
 
-          {/* CHEKSIZ BRENDLAR LENTASI */}
           <div className="brands-marquee">
             <div className="brands-track">
               {[...brandsList, ...brandsList].map((brand, i) => (
@@ -2163,7 +2201,6 @@ export default function App() {
           </div>
 
           <div className="container">
-            {/* YO'NALISHLAR (KATEGORIYALAR) KARTALARI */}
             <section className="section">
               <div className="section__header">
                 <h2>{t.catSectionTitle}</h2>
@@ -2176,7 +2213,7 @@ export default function App() {
                     className="discipline-card"
                     onClick={() => {
                       setSelectedCategoryKey(d.key);
-                      setActivePage("catalog");
+                      navigatePage("catalog");
                     }}
                   >
                     <span className="discipline-icon">{d.icon}</span>
@@ -2187,7 +2224,6 @@ export default function App() {
               </div>
             </section>
 
-            {/* FLAGMAN VA OMMABOP MODELLAR */}
             <section className="section">
               <div className="section__header section__header--row">
                 <div>
@@ -2196,7 +2232,7 @@ export default function App() {
                 </div>
                 <button
                   className="primary-btn"
-                  onClick={() => setActivePage("catalog")}
+                  onClick={() => navigatePage("catalog")}
                 >
                   {t.viewAllCatalogBtn}
                 </button>
@@ -2222,7 +2258,6 @@ export default function App() {
               </div>
             </section>
 
-            {/* AQLLI RAMA VA O'LCHAM KALKULYATORI */}
             <section className="section" ref={calcSectionRef}>
               <div className="calculator-banner">
                 <div className="calc-left">
@@ -2273,7 +2308,7 @@ export default function App() {
                       style={{ width: "100%", marginTop: "14px" }}
                       onClick={() => {
                         setSelectedCategoryKey(riderStyleKey);
-                        setActivePage("catalog");
+                        navigatePage("catalog");
                       }}
                     >
                       {t.calcShowBikesBtn}
@@ -2283,7 +2318,6 @@ export default function App() {
               </div>
             </section>
 
-            {/* NEGA AYNAN BICYCLES (6 TA AFZALLIK) */}
             <section className="section">
               <div className="section__header">
                 <h2>{t.whyTitle}</h2>
@@ -2304,7 +2338,6 @@ export default function App() {
               </div>
             </section>
 
-            {/* MIJOZLAR SHARHLARI */}
             <section className="section">
               <div className="section__header">
                 <h2>{t.reviewsTitle}</h2>
@@ -2324,7 +2357,6 @@ export default function App() {
               </div>
             </section>
 
-            {/* FAQ ACCORDION */}
             <section className="section">
               <div className="section__header">
                 <h2>{t.faqTitle}</h2>
@@ -2481,30 +2513,152 @@ export default function App() {
         </main>
       )}
 
-      {/* ================= 3-SAHIFA: BIZ HAQIMIZDA ================= */}
+      {/* ================= 3-SAHIFA: KATTALASHTIRILGAN "BIZ HAQIMIZDA" ================= */}
       {activePage === "about" && (
         <main className="container">
+          {/* 1. Flagship About Hero */}
+          <section className="about-hero">
+            <div className="about-hero__grid">
+              <div className="about-hero__text">
+                <span className="hero__tag">{ab.badge}</span>
+                <h2>{ab.heroTitle}</h2>
+                <p>{ab.heroP1}</p>
+                <p>{ab.heroP2}</p>
+                <div className="hero__btns" style={{ marginTop: "24px" }}>
+                  <button
+                    className="hero-primary-btn"
+                    onClick={() => navigatePage("catalog")}
+                  >
+                    {ab.ctaCatalog}
+                  </button>
+                  <button
+                    className="secondary-btn"
+                    onClick={() => navigatePage("contact")}
+                  >
+                    {ab.ctaContact}
+                  </button>
+                </div>
+              </div>
+
+              <div className="about-hero__visual">
+                <img
+                  src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=950&q=85"
+                  alt="BICYCLES Flagship Showroom"
+                  className="about-hero__img"
+                />
+                <div className="about-exp-badge">
+                  <span>🏅</span>
+                  <strong>{ab.expBadge}</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 2. 4 ta Katta KPI Statistika */}
+          <section className="about-kpi-row">
+            {ab.kpiList.map((k, idx) => (
+              <div key={idx} className="about-kpi-box">
+                <h3>{k.value}</h3>
+                <p>{k.label}</p>
+              </div>
+            ))}
+          </section>
+
+          {/* 3. Missiyamiz va 4 ta Asosiy Qadriyat */}
           <section className="section">
-            <div className="about-card">
-              <h2>{t.aboutTitle}</h2>
-              <p>{t.aboutDesc}</p>
-              <div className="stats-grid">
-                <div className="stat-box">
-                  <h3>5,000+</h3>
-                  <p>{t.statClients}</p>
+            <div className="section__header">
+              <h2>{ab.valuesTitle}</h2>
+              <p>{ab.valuesSub}</p>
+            </div>
+            <div className="about-values-grid">
+              {ab.values.map((val, idx) => (
+                <div key={idx} className="about-value-card">
+                  <div className="about-value-icon">{val.icon}</div>
+                  <h3>{val.title}</h3>
+                  <p>{val.desc}</p>
                 </div>
-                <div className="stat-box">
-                  <h3>2 Yil / Yr</h3>
-                  <p>{t.statWarranty}</p>
+              ))}
+            </div>
+          </section>
+
+          {/* 4. 2020–2026 Rivojlanish Tarixi (Timeline) */}
+          <section className="section">
+            <div className="section__header">
+              <h2>{ab.timelineTitle}</h2>
+              <p>{ab.timelineSub}</p>
+            </div>
+            <div className="about-timeline-grid">
+              {ab.timeline.map((step, idx) => (
+                <div key={idx} className="timeline-card">
+                  <span className="timeline-year">{step.year}</span>
+                  <h4>{step.title}</h4>
+                  <p>{step.desc}</p>
                 </div>
-                <div className="stat-box">
-                  <h3>24h</h3>
-                  <p>{t.statDelivery}</p>
+              ))}
+            </div>
+          </section>
+
+          {/* 5. Professional Servis Markazi va Ustaxona */}
+          <section className="section">
+            <div className="workshop-banner">
+              <div className="workshop-visual">
+                <img
+                  src="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=900&q=85"
+                  alt="BICYCLES Service Workshop"
+                />
+              </div>
+              <div className="workshop-content">
+                <span className="workshop-pill">{ab.workshopBadge}</span>
+                <h2>{ab.workshopTitle}</h2>
+                <p>{ab.workshopDesc}</p>
+                <ul className="workshop-checklist">
+                  {ab.workshopPoints.map((pt, idx) => (
+                    <li key={idx}>✓ {pt}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* 6. Mutaxassislar Jamoasi */}
+          <section className="section">
+            <div className="section__header">
+              <h2>{ab.teamTitle}</h2>
+              <p>{ab.teamSub}</p>
+            </div>
+            <div className="team-grid">
+              {ab.team.map((member, idx) => (
+                <div key={idx} className="team-card">
+                  <div className="team-avatar">{member.avatar}</div>
+                  <span className="team-exp">{member.exp}</span>
+                  <h3>{member.name}</h3>
+                  <h5>{member.role}</h5>
+                  <p>{member.bio}</p>
                 </div>
-                <div className="stat-box">
-                  <h3>100%</h3>
-                  <p>{t.statOriginal}</p>
-                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* 7. Pastki Tezkor Harakat (CTA) Banneri */}
+          <section className="section">
+            <div className="about-bottom-cta">
+              <div>
+                <h2>{ab.ctaBannerTitle}</h2>
+                <p>{ab.ctaBannerSub}</p>
+              </div>
+              <div className="hero__btns">
+                <button
+                  className="hero-primary-btn"
+                  onClick={() => navigatePage("catalog")}
+                >
+                  {ab.ctaCatalog}
+                </button>
+                <button
+                  className="secondary-btn"
+                  onClick={() => navigatePage("contact")}
+                >
+                  {ab.ctaContact}
+                </button>
               </div>
             </div>
           </section>
@@ -2623,7 +2777,6 @@ export default function App() {
             </div>
           ) : (
             <div className="admin-dashboard">
-              {/* Enterprise Header */}
               <div className="admin-topbar">
                 <div>
                   <span className="admin-topbar__badge">✦ BICYCLES ENTERPRISE OS</span>
@@ -2652,7 +2805,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* 4 TA KPI STATISTIKA KARTASI */}
               <div className="admin-kpi-grid">
                 <div className="admin-kpi-card">
                   <span className="kpi-icon">🚲</span>
@@ -2688,7 +2840,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* ADMIN ICHKI NAVIGATSIYA TABLARI */}
               <div className="admin-tabs">
                 <button
                   className={`admin-tab-btn ${adminTab === "analytics" ? "active" : ""}`}
@@ -2716,7 +2867,6 @@ export default function App() {
                 </button>
               </div>
 
-              {/* TAB 1: ANALITIKA VA GRAFIKLAR */}
               {adminTab === "analytics" && (
                 <div className="admin-analytics-grid">
                   <div className="admin-card-box">
@@ -2768,7 +2918,6 @@ export default function App() {
                 </div>
               )}
 
-              {/* TAB 2: MAHSULOTLAR BOSHQARUVI (QO'SHISH + TAHRIRLASH + JADVAL) */}
               {adminTab === "products" && (
                 <>
                   <div className="admin-form-card" ref={adminFormRef}>
@@ -3021,7 +3170,6 @@ export default function App() {
                 </>
               )}
 
-              {/* TAB 3: BUYURTMALAR CRM */}
               {adminTab === "orders" && (
                 <div className="admin-card-box">
                   <h3>📦 {t.adminTabOrders}</h3>
@@ -3077,7 +3225,6 @@ export default function App() {
                 </div>
               )}
 
-              {/* TAB 4: DO'KON SOZLAMALARI */}
               {adminTab === "settings" && (
                 <div className="admin-card-box">
                   <h3>{t.settingsTitle}</h3>
@@ -3128,11 +3275,11 @@ export default function App() {
             <p style={{ marginTop: "6px" }}>{t.footerRights}</p>
           </div>
           <div className="footer__links">
-            <span onClick={() => setActivePage("home")}>{t.navHome}</span>
-            <span onClick={() => setActivePage("catalog")}>{t.navCatalog}</span>
-            <span onClick={() => setActivePage("about")}>{t.navAbout}</span>
-            <span onClick={() => setActivePage("contact")}>{t.navContact}</span>
-            <span onClick={() => setActivePage("admin")}>{t.navAdmin}</span>
+            <span onClick={() => navigatePage("home")}>{t.navHome}</span>
+            <span onClick={() => navigatePage("catalog")}>{t.navCatalog}</span>
+            <span onClick={() => navigatePage("about")}>{t.navAbout}</span>
+            <span onClick={() => navigatePage("contact")}>{t.navContact}</span>
+            <span onClick={() => navigatePage("admin")}>{t.navAdmin}</span>
           </div>
         </div>
       </footer>
