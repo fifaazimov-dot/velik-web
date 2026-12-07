@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./App.css";
 
 // Admin ma'lumotlari (O'zgarmagan)
-const ADMIN_LOGIN = "Abdulbosit";
+const ADMIN_LOGIN = "abdulbosit";
 const ADMIN_PASSWORD = "1323";
 
 // Telegram Bot API ma'lumotlari
@@ -16,6 +16,10 @@ const translations = {
     navAbout: "Biz haqimizda",
     navContact: "Aloqa",
     navAdmin: "Admin",
+    favorites: "Izbrannoe",
+    emptyFav: "Sevimlilar ro'yxati bo'sh. Yoqqan velosipedga ❤️ bosing!",
+    moveToCart: "Savatga o'tkazish",
+    clearFav: "Sevimlilarni tozalash",
     cart: "Savat",
     savedCart: "Savat",
     emptyCart: "Hozircha savat bo'sh.",
@@ -25,17 +29,18 @@ const translations = {
     orderTelegram: "✈️ Telegramga buyurtma berish",
     sending: "Yuborilmoqda...",
     clearCart: "Savatni tozalash",
-    heroTag: "2026 Yangi Kolleksiya",
-    heroTitle: "Har bir yo'l uchun mukammal velosiped",
-    heroSub: "Tog', shahar va sport velosipedlari 2 yillik rasmiy kafolat va bepul yetkazib berish xizmati bilan.",
+    heroTag: "✦ 2026 Premium Kolleksiya",
+    heroTitle: "Har bir yo'l uchun mukammal va zamonaviy velosiped",
+    heroSub:
+      "Jahon brendlarining original tog', shahar, elektro va shosse velosipedlari 2 yillik rasmiy kafolat va bepul yetkazib berish bilan.",
     heroCatalogBtn: "Katalog va Videolarni ko'rish →",
     heroContactBtn: "Maslahat olish",
     popularTitle: "Ommabop modellar",
-    popularSub: "Eng ko'p xarid qilinayotgan velosipedlar (video sharhlari bilan)",
+    popularSub: "Eng ko'p xarid qilinayotgan premium velosipedlar (3D galereya va video bilan)",
     whyTitle: "Nega aynan BICYCLES?",
-    whySub: "Mijozlarimiz uchun yaratilgan qulayliklar",
+    whySub: "Mijozlarimiz uchun yaratilgan yuqori darajadagi qulayliklar",
     catalogTitle: "To'liq Velosipedlar Katalogi",
-    catalogSub: "Modelni tanlang, video sharhini ko'ring va savatga qo'shing",
+    catalogSub: "Rasmlarni almashtiring, video sharhini ko'ring va izbrannoe yoki savatga qo'shing",
     searchPlaceholder: "🔍 Velosiped nomini qidiring...",
     catAll: "Barchasi",
     catMtb: "Tog' velosipedi (MTB)",
@@ -44,15 +49,20 @@ const translations = {
     catEbike: "Elektro velosiped",
     catBmx: "BMX / Tryuk",
     catKids: "Bolalar velosipedi",
+    galleryShowcaseTitle: "📸 Zamonaviy Showroom va Eksklyuziv Rasmlar",
+    galleryShowcaseSub: "Do'konimizdagi eng sara modellar va detallar fotogalereyasi",
     videosTitle: "🎬 Video Sharhlar va Test-Drayvlar",
-    videosSub: "Velosiped tanlash, haydash texnikasi va ta'mirlash bo'yicha foydali videolar",
+    videosSub: "Velosiped tanlash, haydash texnikasi va ustaxona bo'yicha 10 ta foydali video",
     badgeNew: "Yangi",
-    videoReview: "▶ Video sharh",
+    badgeHit: "TOP",
+    videoReview: "▶ Video",
+    viewPhotos: "🔍 Galereya",
     addToCart: "Savatga",
     inCart: "✓ Savatda (+1)",
     currency: "so'm",
     aboutTitle: "🚲 BICYCLES Do'koni Haqida",
-    aboutDesc: "BICYCLES — O'zbekistondagi yetakchi zamonaviy velosipedlar markazi. Biz 2020-yildan beri Trek, Specialized, Cannondale, Giant va Scott kabi jahon brendlarining original modellarini yetkazib beramiz.",
+    aboutDesc:
+      "BICYCLES — O'zbekistondagi yetakchi zamonaviy velosipedlar markazi. Biz 2020-yildan beri Trek, Specialized, Cannondale, Giant, Scott va Pinarello kabi jahon brendlarining original modellarini yetkazib beramiz.",
     statClients: "Mamnun mijozlar",
     statWarranty: "Rasmiy kafolat",
     statDelivery: "Tezkor yetkazib berish",
@@ -85,12 +95,14 @@ const translations = {
     pricePlaceholder: "Masalan: 7500000",
     specsLabel: "Texnik xususiyatlari",
     specsPlaceholder: "Masalan: 29 dyuym, Shimano Deore",
-    imgLabel: "Rasm URL (ixtiyoriy)",
+    imgLabel: "Asosiy rasm URL (ixtiyoriy)",
     videoLabel: "YouTube Embed Video URL (ixtiyoriy)",
     saveBikeBtn: "+ Mahsulotni katalogga saqlash",
     allBikesList: "Barcha mahsulotlar ro'yxati",
     footerRights: "© 2026 BICYCLES Store — Barcha huquqlar himoyalangan.",
     toastAdded: "savatga qo'shildi!",
+    toastFavAdded: "❤️ Izbrannoega saqlandi!",
+    toastFavRemoved: "🤍 Izbrannoedan olib tashlandi",
     toastOrderOk: "📨 Buyurtma Telegram botga yuborildi!",
     toastOrderErr: "❌ Telegramga yuborishda xatolik!",
     toastNetErr: "❌ Tarmoq xatosi yuz berdi!",
@@ -105,6 +117,10 @@ const translations = {
     navAbout: "О нас",
     navContact: "Контакты",
     navAdmin: "Админ",
+    favorites: "Избранное",
+    emptyFav: "Список избранного пуст. Нажмите ❤️ на понравившемся велосипеде!",
+    moveToCart: "В корзину",
+    clearFav: "Очистить избранное",
     cart: "Корзина",
     savedCart: "Корзина",
     emptyCart: "Корзина пока пуста.",
@@ -114,17 +130,18 @@ const translations = {
     orderTelegram: "✈️ Оформить заказ в Telegram",
     sending: "Отправка...",
     clearCart: "Очистить корзину",
-    heroTag: "Новая коллекция 2026",
-    heroTitle: "Идеальный велосипед для любой дороги",
-    heroSub: "Горные, городские и спортивные велосипеды с официальной гарантией 2 года и бесплатной доставкой.",
+    heroTag: "✦ Премиум Коллекция 2026",
+    heroTitle: "Идеальный современный велосипед для любой дороги",
+    heroSub:
+      "Оригинальные горные, городские, электро и шоссейные велосипеды мировых брендов с гарантией 2 года и бесплатной доставкой.",
     heroCatalogBtn: "Смотреть каталог и видео →",
     heroContactBtn: "Получить консультацию",
     popularTitle: "Популярные модели",
-    popularSub: "Самые продаваемые велосипеды (с видеообзорами)",
+    popularSub: "Самые продаваемые премиум-велосипеды (с фотогалереей и видеообзором)",
     whyTitle: "Почему выбирают BICYCLES?",
-    whySub: "Преимущества и сервис для наших клиентов",
+    whySub: "Преимущества и премиальный сервис для наших клиентов",
     catalogTitle: "Полный каталог велосипедов",
-    catalogSub: "Выберите модель, посмотрите видеообзор и добавьте в корзину",
+    catalogSub: "Листайте фото, смотрите видеообзоры и добавляйте в избранное или корзину",
     searchPlaceholder: "🔍 Поиск по названию велосипеда...",
     catAll: "Все",
     catMtb: "Горный велосипед (MTB)",
@@ -133,15 +150,20 @@ const translations = {
     catEbike: "Электровелосипед",
     catBmx: "BMX / Трюковой",
     catKids: "Детский велосипед",
+    galleryShowcaseTitle: "📸 Современный Шоурум и Фотогалерея",
+    galleryShowcaseSub: "Эксклюзивные кадры лучших моделей и комплектующих нашего магазина",
     videosTitle: "🎬 Видеообзоры и Тест-драйвы",
-    videosSub: "Полезные видео по выбору, технике езды и обслуживанию велосипедов",
+    videosSub: "10 полезных видео по выбору, технике езды и обслуживанию велосипедов",
     badgeNew: "Новинка",
-    videoReview: "▶ Видеообзор",
+    badgeHit: "ХИТ",
+    videoReview: "▶ Видео",
+    viewPhotos: "🔍 Галерея",
     addToCart: "В корзину",
     inCart: "✓ В корзине (+1)",
     currency: "сум",
     aboutTitle: "🚲 О магазине BICYCLES",
-    aboutDesc: "BICYCLES — ведущий центр современных велосипедов в Узбекистане. С 2020 года мы поставляем оригинальные модели мировых брендов: Trek, Specialized, Cannondale, Giant и Scott.",
+    aboutDesc:
+      "BICYCLES — ведущий центр современных велосипедов в Узбекистане. С 2020 года мы поставляем оригинальные модели мировых брендов: Trek, Specialized, Cannondale, Giant, Scott и Pinarello.",
     statClients: "Довольных клиентов",
     statWarranty: "Официальная гарантия",
     statDelivery: "Быстрая доставка",
@@ -174,12 +196,14 @@ const translations = {
     pricePlaceholder: "Например: 7500000",
     specsLabel: "Технические характеристики",
     specsPlaceholder: "Например: 29 дюймов, Shimano Deore",
-    imgLabel: "URL изображения (необязательно)",
+    imgLabel: "URL главного фото (необязательно)",
     videoLabel: "YouTube Embed URL (необязательно)",
     saveBikeBtn: "+ Сохранить в каталог",
     allBikesList: "Список всех товаров",
     footerRights: "© 2026 BICYCLES Store — Все права защищены.",
     toastAdded: "добавлен в корзину!",
+    toastFavAdded: "❤️ Добавлено в избранное!",
+    toastFavRemoved: "🤍 Удалено из избранного",
     toastOrderOk: "📨 Заказ отправлен в Telegram-бот!",
     toastOrderErr: "❌ Ошибка при отправке в Telegram!",
     toastNetErr: "❌ Ошибка сети!",
@@ -194,6 +218,10 @@ const translations = {
     navAbout: "About Us",
     navContact: "Contact",
     navAdmin: "Admin",
+    favorites: "Favorites",
+    emptyFav: "Your favorites list is empty. Tap ❤️ on any bicycle you love!",
+    moveToCart: "Move to Cart",
+    clearFav: "Clear Favorites",
     cart: "Cart",
     savedCart: "Cart",
     emptyCart: "Your cart is currently empty.",
@@ -203,17 +231,18 @@ const translations = {
     orderTelegram: "✈️ Order via Telegram",
     sending: "Sending...",
     clearCart: "Clear Cart",
-    heroTag: "2026 New Collection",
-    heroTitle: "The perfect bicycle for every road",
-    heroSub: "Mountain, city, and road bikes with a 2-year official warranty and free doorstep delivery.",
+    heroTag: "✦ 2026 Premium Collection",
+    heroTitle: "The perfect modern bicycle for every road",
+    heroSub:
+      "Original mountain, city, electric, and road bikes from top global brands with a 2-year official warranty and free delivery.",
     heroCatalogBtn: "Explore Catalog & Videos →",
     heroContactBtn: "Get Advice",
     popularTitle: "Popular Models",
-    popularSub: "Best-selling bicycles with video reviews",
+    popularSub: "Best-selling premium bicycles with multi-photo gallery & video reviews",
     whyTitle: "Why Choose BICYCLES?",
-    whySub: "Benefits and reliable service built for riders",
+    whySub: "Benefits and flagship service built for riders",
     catalogTitle: "Full Bicycle Catalog",
-    catalogSub: "Choose a model, watch its video review, and add to cart",
+    catalogSub: "Switch photos, watch video reviews, and save to Favorites or Cart",
     searchPlaceholder: "🔍 Search bicycle by name...",
     catAll: "All",
     catMtb: "Mountain Bike (MTB)",
@@ -222,15 +251,20 @@ const translations = {
     catEbike: "Electric Bike",
     catBmx: "BMX / Freestyle",
     catKids: "Kids Bike",
+    galleryShowcaseTitle: "📸 Modern Showroom & Photo Gallery",
+    galleryShowcaseSub: "Exclusive high-resolution shots of flagship models and components",
     videosTitle: "🎬 Video Reviews & Test Rides",
-    videosSub: "Helpful videos on choosing, riding techniques, and bike maintenance",
+    videosSub: "10 helpful videos on choosing, riding techniques, and bike maintenance",
     badgeNew: "New",
-    videoReview: "▶ Video Review",
+    badgeHit: "HOT",
+    videoReview: "▶ Video",
+    viewPhotos: "🔍 Gallery",
     addToCart: "Add to Cart",
     inCart: "✓ In Cart (+1)",
     currency: "UZS",
     aboutTitle: "🚲 About BICYCLES Store",
-    aboutDesc: "BICYCLES is a leading modern bicycle center in Uzbekistan. Since 2020, we have been supplying original models from world-renowned brands such as Trek, Specialized, Cannondale, Giant, and Scott.",
+    aboutDesc:
+      "BICYCLES is a leading modern bicycle center in Uzbekistan. Since 2020, we have been supplying original models from world-renowned brands such as Trek, Specialized, Cannondale, Giant, Scott, and Pinarello.",
     statClients: "Happy Riders",
     statWarranty: "Official Warranty",
     statDelivery: "Fast Delivery",
@@ -263,12 +297,14 @@ const translations = {
     pricePlaceholder: "e.g. 7500000",
     specsLabel: "Specifications",
     specsPlaceholder: "e.g. 29 inch, Shimano Deore",
-    imgLabel: "Image URL (optional)",
+    imgLabel: "Main Image URL (optional)",
     videoLabel: "YouTube Embed Video URL (optional)",
     saveBikeBtn: "+ Save to Catalog",
     allBikesList: "All Products List",
     footerRights: "© 2026 BICYCLES Store — All rights reserved.",
     toastAdded: "added to cart!",
+    toastFavAdded: "❤️ Saved to Favorites!",
+    toastFavRemoved: "🤍 Removed from Favorites",
     toastOrderOk: "📨 Order sent to Telegram bot!",
     toastOrderErr: "❌ Failed to send to Telegram!",
     toastNetErr: "❌ Network error occurred!",
@@ -279,14 +315,23 @@ const translations = {
   },
 };
 
+// 15 ta boyitilgan va multi-rasmli (gallery) velosiped modellari
 const initialBikesData = [
   {
     id: 1,
     title: "Trek Marlin 7 Gen 3",
     categoryKey: "catMtb",
     price: 6800000,
+    oldPrice: 7500000,
+    rating: "4.9",
     isNew: true,
-    image: "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=800&q=80",
+    isHit: true,
+    image: "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=900&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=900&q=85",
+    ],
     videoUrl: "https://www.youtube.com/embed/2y4b_eB47zY",
     specs: {
       uz: "29 dyuym g'ildirak, RockShox Judy vilka, Shimano Deore 1x10",
@@ -299,8 +344,16 @@ const initialBikesData = [
     title: "Specialized Sirrus X 4.0",
     categoryKey: "catCity",
     price: 8200000,
+    oldPrice: 8900000,
+    rating: "4.8",
     isNew: false,
-    image: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=800&q=80",
+    isHit: true,
+    image: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=900&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=85",
+    ],
     videoUrl: "https://www.youtube.com/embed/qM_15m9v6_U",
     specs: {
       uz: "Karbon vilka, Future Shock 1.5 amortizator, gidravlik tormoz",
@@ -313,8 +366,16 @@ const initialBikesData = [
     title: "Cannondale CAAD Optimo 1",
     categoryKey: "catRoad",
     price: 11500000,
+    oldPrice: 12600000,
+    rating: "5.0",
     isNew: true,
-    image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=80",
+    isHit: true,
+    image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1475666675596-cca2035b3d79?auto=format&fit=crop&w=900&q=85",
+    ],
     videoUrl: "https://www.youtube.com/embed/f1nJ3E9mS3k",
     specs: {
       uz: "SmartForm C2 alyuminiy rama, Shimano 105 2x11 uzatma",
@@ -327,8 +388,16 @@ const initialBikesData = [
     title: "Giant Talon 29 2",
     categoryKey: "catMtb",
     price: 7400000,
+    oldPrice: 8000000,
+    rating: "4.8",
     isNew: true,
-    image: "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=800&q=80",
+    isHit: false,
+    image: "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=900&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=900&q=85",
+    ],
     videoUrl: "https://www.youtube.com/embed/1T8n0O6sS2c",
     specs: {
       uz: "ALUXX-Grade rama, SXC32-2 RL havo vilkasi, Tektro TKD 143",
@@ -341,8 +410,16 @@ const initialBikesData = [
     title: "Scott Scale 970",
     categoryKey: "catMtb",
     price: 9900000,
+    oldPrice: 10800000,
+    rating: "4.9",
     isNew: false,
-    image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=800&q=80",
+    isHit: true,
+    image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=900&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=900&q=85",
+    ],
     videoUrl: "https://www.youtube.com/embed/d06s3a_lE1Y",
     specs: {
       uz: "SRAM SX Eagle 12 tezlik, RockShox Judy Silver TK",
@@ -355,8 +432,16 @@ const initialBikesData = [
     title: "VanMoof S5 Electric",
     categoryKey: "catEbike",
     price: 16500000,
+    oldPrice: 18000000,
+    rating: "5.0",
     isNew: true,
-    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80",
+    isHit: true,
+    image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=900&q=85",
+    ],
     videoUrl: "https://www.youtube.com/embed/L3K8j1V7T5I",
     specs: {
       uz: "150 km masofa zaxirasi, Turbo Boost tugmasi, GPS himoya",
@@ -369,8 +454,16 @@ const initialBikesData = [
     title: "Merida Scultura 400",
     categoryKey: "catRoad",
     price: 13200000,
+    oldPrice: 14100000,
+    rating: "4.9",
     isNew: true,
-    image: "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=800&q=80",
+    isHit: false,
+    image: "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=900&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1475666675596-cca2035b3d79?auto=format&fit=crop&w=900&q=85",
+    ],
     videoUrl: "https://www.youtube.com/embed/oK9pQ2X8n4c",
     specs: {
       uz: "Scultura Lite rama, to'liq karbon vilka, Shimano 105",
@@ -383,8 +476,16 @@ const initialBikesData = [
     title: "GT Performer BMX 20",
     categoryKey: "catBmx",
     price: 4200000,
+    oldPrice: 4700000,
+    rating: "4.7",
     isNew: true,
-    image: "https://images.unsplash.com/photo-1529422643029-d4585747aaf2?auto=format&fit=crop&w=800&q=80",
+    isHit: false,
+    image: "https://images.unsplash.com/photo-1529422643029-d4585747aaf2?auto=format&fit=crop&w=900&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1529422643029-d4585747aaf2?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=900&q=85",
+    ],
     videoUrl: "https://www.youtube.com/embed/9h8K2p4W1nU",
     specs: {
       uz: "Hi-Ten po'lat rama, 20 dyuym keng shinalar, 360° rotor",
@@ -397,8 +498,16 @@ const initialBikesData = [
     title: "Cube Aim Pro 29",
     categoryKey: "catMtb",
     price: 6300000,
+    oldPrice: 6900000,
+    rating: "4.8",
     isNew: false,
-    image: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=800&q=80",
+    isHit: false,
+    image: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=900&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=900&q=85",
+    ],
     videoUrl: "https://www.youtube.com/embed/kL4m9N2x7V0",
     specs: {
       uz: "SR Suntour XCT 100mm, Tektro HD-M275 disk tormoz",
@@ -411,8 +520,16 @@ const initialBikesData = [
     title: "RoyalBaby Freestyle 16",
     categoryKey: "catKids",
     price: 2300000,
+    oldPrice: 2700000,
+    rating: "4.9",
     isNew: false,
-    image: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=80",
+    isHit: true,
+    image: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1529422643029-d4585747aaf2?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=900&q=85",
+    ],
     videoUrl: "https://www.youtube.com/embed/vB8n2M4x9K1",
     specs: {
       uz: "4-7 yoshli bolalar uchun, qo'shimcha yon g'ildirakchalar bilan",
@@ -420,8 +537,153 @@ const initialBikesData = [
       en: "For kids aged 4-7, includes removable training wheels",
     },
   },
+  {
+    id: 11,
+    title: "Pinarello Dogma F Carbon",
+    categoryKey: "catRoad",
+    price: 24500000,
+    oldPrice: 27000000,
+    rating: "5.0",
+    isNew: true,
+    isHit: true,
+    image: "https://images.unsplash.com/photo-1475666675596-cca2035b3d79?auto=format&fit=crop&w=900&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1475666675596-cca2035b3d79?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=900&q=85",
+    ],
+    videoUrl: "https://www.youtube.com/embed/f1nJ3E9mS3k",
+    specs: {
+      uz: "Torayca T1100 1K karbon, Shimano Dura-Ace Di2 elektron uzatma",
+      ru: "Карбон Torayca T1100 1K, электронная трансмиссия Shimano Dura-Ace Di2",
+      en: "Torayca T1100 1K carbon frame, Shimano Dura-Ace Di2 electronic",
+    },
+  },
+  {
+    id: 12,
+    title: "Electra Townie Go! 7D EQ",
+    categoryKey: "catEbike",
+    price: 14200000,
+    oldPrice: 15500000,
+    rating: "4.8",
+    isNew: true,
+    isHit: false,
+    image: "https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=900&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=900&q=85",
+    ],
+    videoUrl: "https://www.youtube.com/embed/L3K8j1V7T5I",
+    specs: {
+      uz: "Flat Foot Technology qulay o'rindiq, LED chiroqlar, 90 km batareya",
+      ru: "Комфортная посадка Flat Foot, LED фары, батарея на 90 км",
+      en: "Flat Foot ergonomic geometry, built-in LED lights, 90 km battery",
+    },
+  },
+  {
+    id: 13,
+    title: "Bianchi Oltre XR4 Disc",
+    categoryKey: "catRoad",
+    price: 19800000,
+    oldPrice: 21500000,
+    rating: "5.0",
+    isNew: true,
+    isHit: true,
+    image: "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=900&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1475666675596-cca2035b3d79?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=900&q=85",
+    ],
+    videoUrl: "https://www.youtube.com/embed/oK9pQ2X8n4c",
+    specs: {
+      uz: "Countervail tebranish yutuvchi karbon, aero profil, Ultegra",
+      ru: "Карбон с технологией Countervail, аэродинамический профиль, Ultegra",
+      en: "Countervail vibration-cancelling carbon, aero profile, Ultegra",
+    },
+  },
+  {
+    id: 14,
+    title: "Cannondale Bad Boy 1",
+    categoryKey: "catCity",
+    price: 10400000,
+    oldPrice: 11200000,
+    rating: "4.9",
+    isNew: true,
+    isHit: true,
+    image: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=900&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=900&q=85",
+    ],
+    videoUrl: "https://www.youtube.com/embed/qM_15m9v6_U",
+    specs: {
+      uz: "Bir tomonlama Lefty LightPipe vilka, Gates karbon kamar, LED chiroq",
+      ru: "Односторонняя вилка Lefty LightPipe, карбоновый ремень Gates, LED",
+      en: "Lefty LightPipe rigid fork, Gates carbon belt drive, integrated LED",
+    },
+  },
+  {
+    id: 15,
+    title: "Specialized Riprock 20 Kids",
+    categoryKey: "catKids",
+    price: 3600000,
+    oldPrice: 4100000,
+    rating: "4.9",
+    isNew: true,
+    isHit: false,
+    image: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=85",
+    gallery: [
+      "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1529422643029-d4585747aaf2?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=900&q=85",
+    ],
+    videoUrl: "https://www.youtube.com/embed/vB8n2M4x9K1",
+    specs: {
+      uz: "Yengil A1 alyuminiy rama, diskli tormozlar, keng shinalar",
+      ru: "Легкая алюминиевая рама A1, дисковые тормоза, широкие покрышки",
+      en: "Lightweight A1 alloy frame, hydraulic disc brakes, wide tires",
+    },
+  },
 ];
 
+// Showroom / Zamonaviy fotogalereya rasmlari
+const showroomPhotos = [
+  {
+    id: 1,
+    title: "Carbon Aero Cockpit",
+    url: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    id: 2,
+    title: "Mountain Trail Pro",
+    url: "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    id: 3,
+    title: "Urban Stealth E-Bike",
+    url: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    id: 4,
+    title: "Pro Peloton Series",
+    url: "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    id: 5,
+    title: "Enduro Suspension",
+    url: "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    id: 6,
+    title: "City Commuter Edition",
+    url: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=900&q=85",
+  },
+];
+
+// Katalog uchun 10 ta video sharhlar va test-drayvlar
 const catalogVideos = [
   {
     id: 101,
@@ -489,6 +751,50 @@ const catalogVideos = [
     category: { uz: "Qo'llanma", ru: "Руководство", en: "Guide" },
     embedUrl: "https://www.youtube.com/embed/vB8n2M4x9K1",
   },
+  {
+    id: 107,
+    title: {
+      uz: "Karbon va Alyuminiy ramalar: Qaysi biri yengil va mustahkam?",
+      ru: "Карбоновая или алюминиевая рама: что легче и прочнее?",
+      en: "Carbon vs Aluminum Frames: Weight & Strength Test",
+    },
+    duration: "14:20",
+    category: { uz: "Texnologiya", ru: "Технологии", en: "Tech" },
+    embedUrl: "https://www.youtube.com/embed/oK9pQ2X8n4c",
+  },
+  {
+    id: 108,
+    title: {
+      uz: "Tog' yo'llarida xavfsiz tushish va amortizator sozlamalari",
+      ru: "Безопасный спуск в горах и настройка амортизатора",
+      en: "Mountain Downhill Control & Suspension Setup",
+    },
+    duration: "10:35",
+    category: { uz: "Pro-Mahorat", ru: "Про-навыки", en: "Pro Skills" },
+    embedUrl: "https://www.youtube.com/embed/1T8n0O6sS2c",
+  },
+  {
+    id: 109,
+    title: {
+      uz: "Shimano Deore va SRAM SX Eagle uzatmalar tizimi taqqoslash",
+      ru: "Сравнение трансмиссий Shimano Deore и SRAM SX Eagle",
+      en: "Shimano Deore vs SRAM SX Eagle Drivetrain Battle",
+    },
+    duration: "13:10",
+    category: { uz: "Komponentlar", ru: "Компоненты", en: "Components" },
+    embedUrl: "https://www.youtube.com/embed/d06s3a_lE1Y",
+  },
+  {
+    id: 110,
+    title: {
+      uz: "Uzoq masofaga velosayohat uchun zarur aksessuarlar to'plami",
+      ru: "Необходимые аксессуары для дальних велопутешествий",
+      en: "Essential Accessories for Long-Distance Cycling",
+    },
+    duration: "07:45",
+    category: { uz: "Sayohat", ru: "Путешествия", en: "Touring" },
+    embedUrl: "https://www.youtube.com/embed/kL4m9N2x7V0",
+  },
 ];
 
 const featuresData = [
@@ -550,7 +856,6 @@ const featuresData = [
   },
 ];
 
-// Matn obyekt yoki oddiy string bo'lsa ham xatosiz o'qish yordamchisi
 const getLocalized = (val, lang) => {
   if (typeof val === "object" && val !== null) {
     return val[lang] || val.uz || "";
@@ -558,39 +863,100 @@ const getLocalized = (val, lang) => {
   return val || "";
 };
 
-const BikeCard = ({ bike, lang, t, onAddToCart, isSaved, onWatchVideo }) => {
+// Zamonaviy Multi-Rasmli va Izbrannoe tugmali Karta Komponenti
+const BikeCard = ({
+  bike,
+  lang,
+  t,
+  onAddToCart,
+  isSaved,
+  isFavorite,
+  onToggleFavorite,
+  onWatchVideo,
+  onOpenGallery,
+}) => {
+  const photos = bike.gallery && bike.gallery.length > 0 ? bike.gallery : [bike.image];
+  const [activePhotoIdx, setActivePhotoIdx] = useState(0);
+
   const categoryLabel = t[bike.categoryKey] || bike.categoryKey;
   const specsText = getLocalized(bike.specs, lang);
+  const currentImg = photos[activePhotoIdx] || bike.image;
 
   return (
     <div className="bike-card">
       <div className="bike-card__img-wrap">
-        {bike.isNew && <span className="bike-card__badge">{t.badgeNew}</span>}
-        {bike.videoUrl && (
-          <button
-            className="bike-card__video-btn"
-            onClick={() => onWatchVideo(bike)}
-          >
-            {t.videoReview}
-          </button>
-        )}
+        <div className="bike-card__badges">
+          {bike.isNew && <span className="bike-card__badge badge--new">{t.badgeNew}</span>}
+          {bike.isHit && <span className="bike-card__badge badge--hit">{t.badgeHit}</span>}
+          {bike.rating && <span className="bike-card__badge badge--rating">★ {bike.rating}</span>}
+        </div>
+
+        {/* ❤️ Izbrannoe (Sevimlilar) tugmasi */}
+        <button
+          className={`bike-card__fav-btn ${isFavorite ? "active" : ""}`}
+          onClick={() => onToggleFavorite(bike)}
+          title={t.favorites}
+        >
+          {isFavorite ? "❤️" : "🤍"}
+        </button>
+
         <img
-          src={bike.image}
+          src={currentImg}
           alt={bike.title}
           className="bike-card__img"
+          onClick={() => onOpenGallery(bike, activePhotoIdx)}
           onError={(e) => {
             e.target.src = "https://via.placeholder.com/400x260?text=BICYCLES";
           }}
         />
+
+        {/* Multi-rasm almashtiruvchi nuqtalar */}
+        {photos.length > 1 && (
+          <div className="bike-card__dots">
+            {photos.map((_, idx) => (
+              <button
+                key={idx}
+                className={`dot-btn ${activePhotoIdx === idx ? "active" : ""}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setActivePhotoIdx(idx);
+                }}
+              />
+            ))}
+          </div>
+        )}
+
+        {/* Pastki tezkor tugmalar: Galereya va Video */}
+        <div className="bike-card__media-actions">
+          <button
+            className="media-pill"
+            onClick={() => onOpenGallery(bike, activePhotoIdx)}
+          >
+            {t.viewPhotos} ({photos.length})
+          </button>
+          {bike.videoUrl && (
+            <button className="media-pill media-pill--video" onClick={() => onWatchVideo(bike)}>
+              {t.videoReview}
+            </button>
+          )}
+        </div>
       </div>
+
       <div className="bike-card__body">
         <span className="bike-card__category">{categoryLabel}</span>
         <h3 className="bike-card__title">{bike.title}</h3>
         <p className="bike-card__specs">{specsText}</p>
         <div className="bike-card__footer">
-          <strong className="bike-card__price">
-            {Number(bike.price).toLocaleString("uz-UZ")} {t.currency}
-          </strong>
+          <div className="price-stack">
+            {bike.oldPrice && (
+              <span className="bike-card__old-price">
+                {Number(bike.oldPrice).toLocaleString("uz-UZ")} {t.currency}
+              </span>
+            )}
+            <strong className="bike-card__price">
+              {Number(bike.price).toLocaleString("uz-UZ")} {t.currency}
+            </strong>
+          </div>
           <button
             className={`bike-card__btn ${isSaved ? "bike-card__btn--saved" : ""}`}
             onClick={() => onAddToCart(bike)}
@@ -611,20 +977,19 @@ const FeatureCard = ({ icon, title, description }) => (
   </div>
 );
 
-const CART_KEY = "bicycles_cart_v5";
-const BIKES_KEY = "bicycles_items_v5";
+const CART_KEY = "bicycles_cart_v6";
+const FAV_KEY = "bicycles_favorites_v6";
+const BIKES_KEY = "bicycles_items_v6";
 const THEME_KEY = "bicycles_theme";
 const LANG_KEY = "bicycles_lang";
 
 export default function App() {
   const [activePage, setActivePage] = useState("home");
 
-  // Dark / Light mode holati (localStorage)
   const [darkMode, setDarkMode] = useState(() => {
     return localStorage.getItem(THEME_KEY) === "dark";
   });
 
-  // Til holati: uz | ru | en (localStorage)
   const [lang, setLang] = useState(() => {
     const saved = localStorage.getItem(LANG_KEY);
     return ["uz", "ru", "en"].includes(saved) ? saved : "uz";
@@ -658,11 +1023,23 @@ export default function App() {
     }
   });
 
+  // ❤️ Izbrannoe (Sevimlilar) holati (localStorage)
+  const [favorites, setFavorites] = useState(() => {
+    try {
+      const saved = localStorage.getItem(FAV_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
   const [selectedCategoryKey, setSelectedCategoryKey] = useState("ALL");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeVideoBike, setActiveVideoBike] = useState(null);
+  const [galleryModal, setGalleryModal] = useState(null); // { bike, index }
 
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isFavOpen, setIsFavOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState("");
 
   const [orderName, setOrderName] = useState("");
@@ -691,12 +1068,30 @@ export default function App() {
   }, [cartItems]);
 
   useEffect(() => {
+    localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
+  }, [favorites]);
+
+  useEffect(() => {
     localStorage.setItem(BIKES_KEY, JSON.stringify(bikes));
   }, [bikes]);
 
   const showToast = (msg) => {
     setToastMsg(msg);
     setTimeout(() => setToastMsg(""), 3000);
+  };
+
+  // Izbrannoe qo'shish / olib tashlash
+  const handleToggleFavorite = (bike) => {
+    setFavorites((prev) => {
+      const exists = prev.some((item) => item.id === bike.id);
+      if (exists) {
+        showToast(t.toastFavRemoved);
+        return prev.filter((item) => item.id !== bike.id);
+      } else {
+        showToast(t.toastFavAdded);
+        return [bike, ...prev];
+      }
+    });
   };
 
   const handleAddToCart = (bike) => {
@@ -807,16 +1202,25 @@ export default function App() {
   const handleAddBike = (e) => {
     e.preventDefault();
     if (!newTitle || !newPrice) return;
+    const defaultImg =
+      newImage ||
+      "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=900&q=85";
     const created = {
       id: Date.now(),
       title: newTitle,
       categoryKey: newCategoryKey,
       price: Number(newPrice),
+      oldPrice: Math.round(Number(newPrice) * 1.12),
+      rating: "5.0",
       isNew: true,
-      specs: newSpecs || "2026 Model, 2-year warranty",
-      image:
-        newImage ||
-        "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=800&q=80",
+      isHit: true,
+      specs: newSpecs || "2026 Premium Model, 2-year warranty",
+      image: defaultImg,
+      gallery: [
+        defaultImg,
+        "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=900&q=85",
+        "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=900&q=85",
+      ],
       videoUrl: newVideoUrl || "https://www.youtube.com/embed/2y4b_eB47zY",
     };
     setBikes((prev) => [created, ...prev]);
@@ -836,9 +1240,13 @@ export default function App() {
     return matchCat && matchSearch;
   });
 
+  const openGalleryModal = (bike, index = 0) => {
+    setGalleryModal({ bike, index });
+  };
+
   return (
     <div className={`app ${darkMode ? "theme-dark" : "theme-light"}`}>
-      {/* NAVBAR: 5 ta sahifa + Til (UZ/RU/EN) + Dark/Light Mode + Savat */}
+      {/* NAVBAR */}
       <header className="navbar">
         <div className="container navbar__inner">
           <h1 className="logo" onClick={() => setActivePage("home")}>
@@ -879,7 +1287,7 @@ export default function App() {
           </nav>
 
           <div className="header-controls">
-            {/* 3 Tilli tanlov: UZ / RU / EN */}
+            {/* UZ / RU / EN */}
             <div className="lang-switcher">
               {["uz", "ru", "en"].map((code) => (
                 <button
@@ -892,7 +1300,7 @@ export default function App() {
               ))}
             </div>
 
-            {/* Dark / Light Mode tugmasi */}
+            {/* Dark / Light Mode */}
             <button
               className="theme-toggle"
               onClick={() => setDarkMode((prev) => !prev)}
@@ -901,6 +1309,12 @@ export default function App() {
               {darkMode ? "☀️" : "🌙"}
             </button>
 
+            {/* ❤️ Izbrannoe tugmasi */}
+            <button className="fav-badge" onClick={() => setIsFavOpen(true)}>
+              ❤️ {t.favorites}: <strong>{favorites.length}</strong>
+            </button>
+
+            {/* 🛒 Savat tugmasi */}
             <button className="cart-badge" onClick={() => setIsCartOpen(true)}>
               🛒 {t.cart}: <strong>{totalCount}</strong>
             </button>
@@ -933,13 +1347,121 @@ export default function App() {
         </div>
       )}
 
-      {/* SAVAT DRAWER */}
+      {/* FOTO-GALEREYA MODALI */}
+      {galleryModal && (
+        <div className="modal-backdrop" onClick={() => setGalleryModal(null)}>
+          <div className="gallery-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="video-modal__header">
+              <h3>🖼️ {galleryModal.bike.title}</h3>
+              <button className="close-btn" onClick={() => setGalleryModal(null)}>
+                ✕
+              </button>
+            </div>
+            {(() => {
+              const photos =
+                galleryModal.bike.gallery && galleryModal.bike.gallery.length > 0
+                  ? galleryModal.bike.gallery
+                  : [galleryModal.bike.image];
+              return (
+                <div className="gallery-modal__body">
+                  <img
+                    src={photos[galleryModal.index]}
+                    alt={galleryModal.bike.title}
+                    className="gallery-modal__main-img"
+                  />
+                  <div className="gallery-modal__thumbs">
+                    {photos.map((photoUrl, idx) => (
+                      <img
+                        key={idx}
+                        src={photoUrl}
+                        alt=""
+                        className={`gallery-thumb ${
+                          galleryModal.index === idx ? "active" : ""
+                        }`}
+                        onClick={() =>
+                          setGalleryModal({ ...galleryModal, index: idx })
+                        }
+                      />
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+
+      {/* ❤️ IZBRANNOE (SEVIMLILAR) DRAWER */}
+      {isFavOpen && (
+        <div className="cart-drawer-backdrop" onClick={() => setIsFavOpen(false)}>
+          <div className="cart-drawer" onClick={(e) => e.stopPropagation()}>
+            <div className="cart-drawer__header">
+              <h3>
+                ❤️ {t.favorites} ({favorites.length})
+              </h3>
+              <button className="close-btn" onClick={() => setIsFavOpen(false)}>
+                ✕
+              </button>
+            </div>
+
+            {favorites.length === 0 ? (
+              <p className="empty-cart">{t.emptyFav}</p>
+            ) : (
+              <>
+                <div className="cart-list">
+                  {favorites.map((item) => (
+                    <div key={item.id} className="cart-item">
+                      <img src={item.image} alt={item.title} className="cart-item__img" />
+                      <div className="cart-item__info">
+                        <h4>{item.title}</h4>
+                        <p>
+                          {Number(item.price).toLocaleString("uz-UZ")} {t.currency}
+                        </p>
+                        <button
+                          className="mini-cart-btn"
+                          onClick={() => {
+                            handleAddToCart(item);
+                            setIsFavOpen(false);
+                            setIsCartOpen(true);
+                          }}
+                        >
+                          🛒 {t.moveToCart}
+                        </button>
+                      </div>
+                      <button
+                        className="remove-btn"
+                        onClick={() => handleToggleFavorite(item)}
+                      >
+                        🗑️
+                      </button>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="cart-drawer__footer">
+                  <button
+                    className="clear-btn"
+                    onClick={() => {
+                      setFavorites([]);
+                      localStorage.removeItem(FAV_KEY);
+                    }}
+                  >
+                    {t.clearFav}
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* 🛒 SAVAT DRAWER */}
       {isCartOpen && (
         <div className="cart-drawer-backdrop" onClick={() => setIsCartOpen(false)}>
           <div className="cart-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="cart-drawer__header">
               <h3>
-                {t.savedCart} ({totalCount})
+                🛒 {t.savedCart} ({totalCount})
               </h3>
               <button className="close-btn" onClick={() => setIsCartOpen(false)}>
                 ✕
@@ -957,7 +1479,8 @@ export default function App() {
                       <div className="cart-item__info">
                         <h4>{item.title}</h4>
                         <p>
-                          {item.qty} x {Number(item.price).toLocaleString("uz-UZ")} {t.currency}
+                          {item.qty} x {Number(item.price).toLocaleString("uz-UZ")}{" "}
+                          {t.currency}
                         </p>
                       </div>
                       <button
@@ -1018,17 +1541,26 @@ export default function App() {
       {activePage === "home" && (
         <main className="container">
           <section className="hero">
-            <div className="hero__content">
-              <span className="hero__tag">{t.heroTag}</span>
-              <h2>{t.heroTitle}</h2>
-              <p>{t.heroSub}</p>
-              <div className="hero__btns">
-                <button className="primary-btn" onClick={() => setActivePage("catalog")}>
-                  {t.heroCatalogBtn}
-                </button>
-                <button className="secondary-btn" onClick={() => setActivePage("contact")}>
-                  {t.heroContactBtn}
-                </button>
+            <div className="hero__grid">
+              <div className="hero__content">
+                <span className="hero__tag">{t.heroTag}</span>
+                <h2>{t.heroTitle}</h2>
+                <p>{t.heroSub}</p>
+                <div className="hero__btns">
+                  <button className="primary-btn" onClick={() => setActivePage("catalog")}>
+                    {t.heroCatalogBtn}
+                  </button>
+                  <button className="secondary-btn" onClick={() => setActivePage("contact")}>
+                    {t.heroContactBtn}
+                  </button>
+                </div>
+              </div>
+              <div className="hero__visual">
+                <img
+                  src="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=900&q=85"
+                  alt="Flagship Bicycle"
+                  className="hero__img"
+                />
               </div>
             </div>
           </section>
@@ -1046,8 +1578,11 @@ export default function App() {
                   lang={lang}
                   t={t}
                   isSaved={cartItems.some((item) => item.id === bike.id)}
+                  isFavorite={favorites.some((item) => item.id === bike.id)}
+                  onToggleFavorite={handleToggleFavorite}
                   onAddToCart={handleAddToCart}
                   onWatchVideo={setActiveVideoBike}
+                  onOpenGallery={openGalleryModal}
                 />
               ))}
             </div>
@@ -1072,7 +1607,7 @@ export default function App() {
         </main>
       )}
 
-      {/* 2-SAHIFA: KATALOG & VIDEOLAR */}
+      {/* 2-SAHIFA: KATALOG & VIDEOLAR & SHOWROOM GALEREYA */}
       {activePage === "catalog" && (
         <main className="container">
           <section className="section">
@@ -1112,13 +1647,35 @@ export default function App() {
                   lang={lang}
                   t={t}
                   isSaved={cartItems.some((item) => item.id === bike.id)}
+                  isFavorite={favorites.some((item) => item.id === bike.id)}
+                  onToggleFavorite={handleToggleFavorite}
                   onAddToCart={handleAddToCart}
                   onWatchVideo={setActiveVideoBike}
+                  onOpenGallery={openGalleryModal}
                 />
               ))}
             </div>
           </section>
 
+          {/* Zamonaviy Showroom Foto-Galereyasi */}
+          <section className="section">
+            <div className="section__header">
+              <h2>{t.galleryShowcaseTitle}</h2>
+              <p>{t.galleryShowcaseSub}</p>
+            </div>
+            <div className="showroom-grid">
+              {showroomPhotos.map((photo) => (
+                <div key={photo.id} className="showroom-card">
+                  <img src={photo.url} alt={photo.title} className="showroom-card__img" />
+                  <div className="showroom-card__overlay">
+                    <span>{photo.title}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* 10 ta Video Sharhlar va Test-Drayvlar */}
           <section className="section">
             <div className="section__header">
               <h2>
